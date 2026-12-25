@@ -10,10 +10,19 @@ SHA-256: `335666BDF8214809561908E25E1C2D54B7ED3F3ED41D5711885CF82AA4A917CF`
 
 Распакуйте архив и запустите `USART HMI\USART HMI.exe`. В архиве находятся сама программа с exe-файлами, русскоязычные модули интерфейса, перевод справки, оригинальная китайская справка и ресурсы программы.
 
+### Файлы программы в репозитории
+
+Содержимое архива также распаковано в каталог [`USART HMI/`](USART%20HMI/), поэтому полный набор файлов доступен напрямую, без скачивания архива:
+
+- запуск: [`USART HMI/USART HMI.exe`](USART%20HMI/USART%20HMI.exe);
+- русская справка: [`USART HMI/help/help.pdf`](USART%20HMI/help/help.pdf);
+- оригинальная справка: [`USART HMI/help/help_original_zh.pdf`](USART%20HMI/help/help_original_zh.pdf).
+
 ## Что находится в репозитории
 
 - [`dist/USART HMI.7z`](dist/USART%20HMI.7z) — полный архив программы.
 - [`dist/SHA256SUMS.txt`](dist/SHA256SUMS.txt) — контрольная сумма архива.
+- [`USART HMI/`](USART%20HMI/) — распакованные файлы программы, включая [`USART HMI.exe`](USART%20HMI/USART%20HMI.exe).
 - [`help/help_ru.pdf`](help/help_ru.pdf) — полный русский перевод `help.pdf` (63 страницы, 46 страниц исходного текста). Содержит все команды USART HMI, системные переменные, форматы возвращаемых данных, синтаксис HMI, протокол загрузки, CRC и примеры.
 - [`help/help_ru.md`](help/help_ru.md) — текст перевода в Markdown, удобный для правок.
 - [`translations/`](translations/) — русские словари строк для пяти модулей интерфейса (`HMIFORM`, `hmitype`, `rsapp`, `TFTEDIT`, `TFTRUN`).
