@@ -1,0 +1,2631 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>USART HMI — Справочник команд (русский перевод)</title>
+<style>
+@page {
+  size: A4;
+  margin: 16mm 15mm 16mm 15mm;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  color: #17212b;
+  font-family: "Segoe UI", "PT Sans", Arial, sans-serif;
+  font-size: 10.3pt;
+  line-height: 1.43;
+}
+h1, h2, h3, h4 { color: #123b63; line-height: 1.2; }
+h1 { font-size: 21pt; margin: 20pt 0 10pt; padding-bottom: 5pt; border-bottom: 1.6pt solid #1477b8; break-before: auto; }
+h2 { font-size: 15pt; margin: 16pt 0 7pt; break-after: avoid; }
+h3 { font-size: 11.8pt; margin: 13pt 0 5pt; break-after: avoid; }
+h4 { font-size: 10.8pt; margin: 10pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 7pt; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 8pt 0; padding-left: 1.45em; }
+li { margin-bottom: 3pt; }
+a { color: #0b5f99; text-decoration: none; }
+code {
+  font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+  font-size: 0.92em;
+  background: #f1f5f9;
+  border-radius: 2px;
+  padding: 0 2px;
+  overflow-wrap: anywhere;
+}
+pre {
+  margin: 8pt 0 11pt;
+  padding: 8pt 9pt;
+  background: #f5f7fa;
+  border: 0.5pt solid #d3dce6;
+  border-radius: 3px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 8.5pt;
+  line-height: 1.32;
+  break-inside: avoid-page;
+}
+pre code { background: transparent; padding: 0; font-size: inherit; color: #152536; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8pt 0 12pt;
+  font-size: 8.3pt;
+  line-height: 1.3;
+  table-layout: auto;
+}
+table.summary, table.variables, table.colors, table.returns, table.two-col { table-layout: fixed; }
+table.summary th:nth-child(1) { width: 6%; }
+table.summary th:nth-child(2) { width: 15%; }
+table.summary th:nth-child(3) { width: 44%; }
+table.summary th:nth-child(4) { width: 35%; }
+table.variables th:nth-child(1) { width: 5%; }
+table.variables th:nth-child(2) { width: 14%; }
+table.variables th:nth-child(3) { width: 28%; }
+table.variables th:nth-child(4) { width: 53%; }
+table.colors th:nth-child(1) { width: 25%; }
+table.colors th:nth-child(2) { width: 20%; }
+table.colors th:nth-child(3) { width: 55%; }
+table.returns th:nth-child(1) { width: 20%; }
+table.returns th:nth-child(2) { width: 29%; }
+table.returns th:nth-child(3) { width: 51%; }
+table.two-col th:nth-child(1) { width: 26%; }
+table.two-col th:nth-child(2) { width: 74%; }
+th, td {
+  border: 0.5pt solid #acbccd;
+  padding: 4pt 5pt;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+th { background: #dfeaf4; color: #123b63; font-weight: 600; text-align: left; }
+tr:nth-child(even) td { background: #f9fbfd; }
+th, h1, h2, h3 { page-break-after: avoid; }
+hr { border: 0; border-top: 0.5pt solid #c6d1dd; margin: 14pt 0; }
+blockquote { margin: 8pt 0; padding: 2pt 10pt; border-left: 2pt solid #88b8d8; color: #34404d; }
+
+.cover {
+  min-height: 255mm;
+  padding: 22mm 8mm 0;
+  page-break-after: always;
+  position: relative;
+  background: linear-gradient(160deg, #f3f8fc 0%, #ffffff 64%);
+  border-top: 8mm solid #1674ae;
+}
+.cover-topline { font-size: 11pt; letter-spacing: 1.6pt; color: #44718f; font-weight: 600; }
+.cover-title { margin-top: 34mm; font-size: 55pt; line-height: 0.98; font-weight: 700; color: #0b3960; }
+.cover-subtitle { margin-top: 9mm; font-size: 19pt; color: #1b4d72; }
+.cover-subtitle span { font-family: Consolas, monospace; font-size: 0.86em; }
+.cover-rule { margin-top: 16mm; width: 44mm; height: 2.2mm; background: #1c84bf; }
+.cover-meta { margin-top: 12mm; font-size: 11.5pt; color: #405468; line-height: 1.8; }
+.cover-footer { position: absolute; bottom: 4mm; left: 8mm; right: 8mm; padding-top: 4mm; border-top: 0.6pt solid #b8cad8; color: #596b7b; font-size: 9pt; }
+
+.frontnote { page-break-after: auto; }
+.frontnote h1 { break-before: auto; margin-top: 12mm; }
+.frontnote p { max-width: 165mm; }
+.toc-page { page-break-after: auto; }
+.toc-page > h1 { break-before: auto; }
+.toc-page .toc > ul { list-style: none; padding-left: 0; margin: 0; column-count: 2; column-gap: 10mm; }
+.toc-page .toc > ul > li { font-weight: 500; break-inside: avoid; margin-bottom: 4pt; font-size: 9.2pt; line-height: 1.32; }
+.toc-page .toc a { color: #183a57; }
+
+.content { page-break-before: always; }
+.content > h1:first-child { break-before: auto; }
+.content > h2:first-child { margin-top: 0; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-topline">USART HMI · версия 1.68.3</div>
+  <div class="cover-title">Справочник<br>команд</div>
+  <div class="cover-subtitle">Русский перевод официальной справки <span>help.pdf</span></div>
+  <div class="cover-rule"></div>
+  <div class="cover-meta">
+    46 страниц оригинала<br>
+    Команды · системные переменные · форматы данных · протоколы · примеры
+  </div>
+  <div class="cover-footer">Технический перевод для использования с экранами USART HMI / TJC</div>
+</section>
+
+<section class="frontnote">
+  <h1>О переводе</h1>
+  <p>Это полный русский перевод файла <code>help.pdf</code> из комплекта USART HMI 1.68.3.
+  Сохранены все 46 страниц исходного текста: сводные таблицы команд, подробные описания,
+  системные переменные, форматы возвращаемых данных, синтаксис HMI, протокол загрузки,
+  CRC и примеры для микроконтроллера.</p>
+  <p>Команды, имена свойств, параметры, HEX-последовательности и программные примеры
+  намеренно оставлены в оригинальном написании. В примерах, где важен отображаемый
+  пользователю текст, подписи переведены на русский язык.</p>
+  <p>Перевод является справочным материалом. Если формулировка расходится с поведением
+  конкретной прошивки или версии USART HMI, сверяйтесь с оригинальной документацией
+  производителя TJC.</p>
+</section>
+
+<section class="toc-page">
+  <h1>Содержание</h1>
+  <div class="toc">
+<ul>
+<li><a href="#hmi">Набор команд последовательного HMI</a></li>
+<li><a href="#_2">Сводная таблица команд управления объектами и системой</a></li>
+<li><a href="#gui">Сводная таблица команд рисования GUI</a></li>
+<li><a href="#_4">Подробное описание команд управления объектами и системой</a></li>
+<li><a href="#gui_1">Подробное описание команд рисования GUI</a></li>
+<li><a href="#hmi_1">Синтаксис HMI</a></li>
+<li><a href="#1">1. Операции присваивания</a></li>
+<li><a href="#2">2. Вычислительные операции</a></li>
+<li><a href="#3">3. Межстраничные операции со свойствами элементов управления</a></li>
+<li><a href="#4-hmi">4. Логические операторы HMI</a></li>
+<li><a href="#hmi_2">Список системных переменных последовательного HMI</a></li>
+<li><a href="#hmi_3">Системные переменные последовательного HMI</a></li>
+<li><a href="#hmi_4">Таблица цветовых кодов последовательного HMI</a></li>
+<li><a href="#hmi_5">Формат данных, возвращаемых устройством последовательного HMI</a></li>
+<li><a href="#_72">Инструкция по использованию групп имён</a></li>
+<li><a href="#hmi_6">Подробное описание расширенных применений HMI и специальных команд</a></li>
+<li><a href="#i">I. Режим разбора данных последовательного порта: подробное описание применения активного режима разбора</a></li>
+<li><a href="#ii-hmi">II. Подробное описание протокола загрузки HMI</a></li>
+<li><a href="#iii-crc-056">III. Добавление CRC-проверки к командам последовательного порта (поддерживается версиями верхнего ПО 0.56 и выше)</a></li>
+<li><a href="#4-crc-1601">4. Использование проверки CRC для данных в программе (поддерживается в версии программы для ПК 1.60.1 и выше)</a></li>
+<li><a href="#5-sd-056">5. Передача изображений через последовательный порт в память или на SD-карту во время работы (поддерживается в версии программы для ПК 0.56 и выше)</a></li>
+<li><a href="#hmi_7">Протокол связи устройства с экраном HMI</a></li>
+</ul>
+</div>
+
+</section>
+
+<section class="content">
+  <div><h1 id="hmi">Набор команд последовательного HMI</h1>
+<h3 id="_1">Примечание</h3>
+<ol>
+<li>Завершителем команды, принимаемым устройством, служат три байта <code>0XFF 0XFF 0XFF</code> (данные HEX, а не строковые данные).</li>
+<li>Все имена команд и параметры используют строковые данные ASCII, а не данные HEX, для удобства чтения и отладки.</li>
+<li>Все имена команд записываются строчными буквами (здесь имеется в виду только то, что имя команды пишется строчными буквами; параметры, которые должны быть прописными, всё равно должны быть прописными).</li>
+</ol>
+<h1 id="_2">Сводная таблица команд управления объектами и системой</h1>
+<p>Подробное описание каждой команды приведено далее.</p>
+<table class="summary">
+<thead>
+<tr>
+<th>№</th>
+<th>Команда</th>
+<th>Функция команды</th>
+<th>Параметры</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>page</code></td>
+<td>Обновить страницу</td>
+<td><code>page pageid</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>ref</code></td>
+<td>Перерисовать элемент управления</td>
+<td><code>ref obj</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>click</code></td>
+<td>Активировать событие нажатия / отпускания элемента управления</td>
+<td><code>click obj,event</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>get</code></td>
+<td>Получить значение переменной / константы с форматированием</td>
+<td><code>get att</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>prints</code></td>
+<td>Вывести переменную / константу в последовательный порт</td>
+<td><code>prints att,lenth</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>printh</code></td>
+<td>Вывести Hex в последовательный порт</td>
+<td><code>printh hex</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>vis</code></td>
+<td>Скрыть / показать элемент управления</td>
+<td><code>vis obj,state</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>tsw</code></td>
+<td>Разрешить сенсорный ввод для элемента управления</td>
+<td><code>tsw obj,state</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>randset</code></td>
+<td>Установить диапазон случайных чисел</td>
+<td><code>randset minval,maxval</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>add</code></td>
+<td>Добавить данные в элемент управления «кривая»</td>
+<td><code>add objid,ch,val</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>cle</code></td>
+<td>Очистить данные в элементе управления «кривая»</td>
+<td><code>cle objid,ch</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>addt</code></td>
+<td>Команда прозрачной передачи данных кривой</td>
+<td><code>addt objid,ch,qyt</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>doevents</code></td>
+<td>Передать системе управление для обновления экрана</td>
+<td>Без параметров</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>sendme</code></td>
+<td>Отправить ID текущей страницы в последовательный порт</td>
+<td>Без параметров</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>covx</code></td>
+<td>Преобразование типа переменной</td>
+<td><code>covx att1,att2,lenth,format</code></td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>strlen</code></td>
+<td>Определение длины строковой переменной в символах</td>
+<td><code>strlen att0,att1</code></td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>btlen</code></td>
+<td>Определение длины строковой переменной в байтах</td>
+<td><code>btlen att0,att1</code></td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>substr</code></td>
+<td>Выделение подстроки из строки</td>
+<td><code>substr att0,att1,star,lenth</code></td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>spstr</code></td>
+<td>Разделение строки</td>
+<td><code>spstr src,dec,key,index</code></td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>touch_j</code></td>
+<td>Калибровка сенсорного экрана</td>
+<td>Без параметров</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>ref_stop</code></td>
+<td>Приостановить обновление экрана</td>
+<td>Без параметров</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>ref_star</code></td>
+<td>Возобновить обновление экрана</td>
+<td>Без параметров</td>
+</tr>
+</tbody>
+</table>
+<table class="summary">
+<thead>
+<tr>
+<th>№</th>
+<th>Команда</th>
+<th>Функция команды</th>
+<th>Параметры</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>23</td>
+<td><code>com_stop</code></td>
+<td>Приостановить выполнение команд последовательного порта</td>
+<td>Без параметров</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>com_star</code></td>
+<td>Возобновить выполнение команд последовательного порта</td>
+<td>Без параметров</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>code_c</code></td>
+<td>Очистить буфер команд последовательного порта</td>
+<td>Без параметров</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>rest</code></td>
+<td>Сброс</td>
+<td>Без параметров</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>wepo</code></td>
+<td>Записать переменную в пользовательскую область хранения</td>
+<td><code>wepo att,add</code></td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>repo</code></td>
+<td>Прочитать данные из пользовательской области хранения в переменную</td>
+<td><code>repo att,add</code></td>
+</tr>
+<tr>
+<td>29</td>
+<td><code>wept</code></td>
+<td>Записать данные прозрачной передачи в пользовательскую область хранения</td>
+<td><code>wept add,lenth</code></td>
+</tr>
+<tr>
+<td>30</td>
+<td><code>rept</code></td>
+<td>Передать данные из пользовательской области хранения в последовательный порт методом прозрачной передачи</td>
+<td><code>rept add,lenth</code></td>
+</tr>
+<tr>
+<td>31</td>
+<td><code>cfgpio</code></td>
+<td>Настройка режима расширенного IO</td>
+<td><code>cfgpio id,state,obj</code></td>
+</tr>
+<tr>
+<td>32</td>
+<td><code>crcrest</code></td>
+<td>Сбросить начальное значение crc</td>
+<td><code>crcrest crctype,initval</code></td>
+</tr>
+<tr>
+<td>33</td>
+<td><code>crcputs</code></td>
+<td>CRC-проверка переменной / константы</td>
+<td><code>crcputs att,length</code></td>
+</tr>
+<tr>
+<td>34</td>
+<td><code>crcputh</code></td>
+<td>CRC-проверка группы Hex</td>
+<td><code>crcputh Hex</code></td>
+</tr>
+<tr>
+<td>35</td>
+<td><code>crcputu</code></td>
+<td>CRC-проверка фрагмента данных буфера последовательного порта (действует при recmod=1)</td>
+<td><code>crcputu star,length</code></td>
+</tr>
+<tr>
+<td>36</td>
+<td><code>setlayer</code></td>
+<td>Изменить порядок слоёв элемента управления во время работы (поддерживается только в сериях X3, X5)</td>
+<td><code>setlayer obj0,obj1</code></td>
+</tr>
+<tr>
+<td>37</td>
+<td><code>move</code></td>
+<td>Перемещение элемента управления (поддерживается только в сериях X3, X5)</td>
+<td><code>move obj,starx,stary,endx,endy,first,time</code></td>
+</tr>
+<tr>
+<td>38</td>
+<td><code>play</code></td>
+<td>Воспроизведение аудио (поддерживается только в сериях X3, X5)</td>
+<td><code>play ch,audio,loop</code></td>
+</tr>
+<tr>
+<td>39</td>
+<td><code>twfile</code></td>
+<td>Передача файла через последовательный порт методом прозрачной передачи (поддерживается только в сериях X3, X5)</td>
+<td><code>twfile filepath,filesize</code></td>
+</tr>
+<tr>
+<td>40</td>
+<td><code>delfile</code></td>
+<td>Удалить файл (поддерживается только в сериях X3, X5)</td>
+<td><code>delfile filepath</code></td>
+</tr>
+<tr>
+<td>41</td>
+<td><code>refile</code></td>
+<td>Переименовать файл (поддерживается только в сериях X3, X5)</td>
+<td><code>refile srcfilepath,decfilepath</code></td>
+</tr>
+<tr>
+<td>42</td>
+<td><code>findfile</code></td>
+<td>Поиск файла (поддерживается только в сериях X3, X5)</td>
+<td><code>findfile filepath,att</code></td>
+</tr>
+<tr>
+<td>43</td>
+<td><code>rdfile</code></td>
+<td>Чтение файла методом прозрачной передачи (поддерживается только в сериях X3, X5)</td>
+<td><code>rdfile filepath,addr,size,crc</code></td>
+</tr>
+<tr>
+<td>44</td>
+<td><code>newfile</code></td>
+<td>Создать файл (поддерживается только в сериях X3, X5)</td>
+<td><code>newfile filepath,size</code></td>
+</tr>
+<tr>
+<td>45</td>
+<td><code>newdir</code></td>
+<td>Создать папку (поддерживается только в сериях X3, X5)</td>
+<td><code>newdir dir</code></td>
+</tr>
+<tr>
+<td>46</td>
+<td><code>deldir</code></td>
+<td>Удалить папку (поддерживается только в сериях X3, X5)</td>
+<td><code>deldir dir</code></td>
+</tr>
+<tr>
+<td>47</td>
+<td><code>redir</code></td>
+<td>Переименовать папку (поддерживается только в сериях X3, X5)</td>
+<td><code>redir srcdir,decdir</code></td>
+</tr>
+<tr>
+<td>48</td>
+<td><code>finddir</code></td>
+<td>Поиск папки (поддерживается только в сериях X3, X5)</td>
+<td><code>finddir dir,att</code></td>
+</tr>
+</tbody>
+</table>
+<h1 id="gui">Сводная таблица команд рисования GUI</h1>
+<p>Подробное описание каждой команды приведено далее.</p>
+<table class="summary">
+<thead>
+<tr>
+<th>№</th>
+<th>Команда</th>
+<th>Функция команды</th>
+<th>Параметры</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>cls</code></td>
+<td>Команда очистки экрана</td>
+<td><code>cls color</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>pic</code></td>
+<td>Команда вывода изображения</td>
+<td><code>pic x,y,picid</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>picq</code></td>
+<td>Команда вывода фрагмента изображения</td>
+<td><code>picq x,y,w,h,picid</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>xpic</code></td>
+<td>Расширенная команда вывода фрагмента изображения</td>
+<td><code>xpic x,y,w,h,x0,y0,picid</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>xstr</code></td>
+<td>Команда вывода текста</td>
+<td><code>xstr x,y,w,h,fontid,pointcolor,backcolor,xcenter,ycenter,sta,string</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>fill</code></td>
+<td>Команда заливки области</td>
+<td><code>fill x,y,w,h,color</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>line</code></td>
+<td>Команда рисования линии</td>
+<td><code>line x,y,x2,y2,color</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>draw</code></td>
+<td>Нарисовать прямоугольник</td>
+<td><code>draw x,y,x2,y2,color</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>cir</code></td>
+<td>Нарисовать незаполненный круг</td>
+<td><code>cir x,y,r,color</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>cirs</code></td>
+<td>Нарисовать заполненный круг</td>
+<td><code>cirs x,y,r,color</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">Примечание</h3>
+<p>Команды рисования GUI применяются главным образом в следующих случаях:</p>
+<p>когда программа редактирования интерфейса для ПК не может реализовать некоторые ваши особые требования к отображению, используйте команды GUI, чтобы нарисовать необходимое изображение самостоятельно и добиться желаемого эффекта отображения. В большинстве случаев эти команды рисования на самом деле не нужны: большинство приложений можно реализовать с помощью операций с элементами управления в программе редактирования интерфейса.</p>
+<h1 id="_4">Подробное описание команд управления объектами и системой</h1>
+<h2 id="1-page">1. page — обновить страницу</h2>
+<h3 id="_5">Примечание</h3>
+<ol>
+<li>При включении питания устройство автоматически обновляет страницу 0.</li>
+<li>Переход на страницу также можно выполнить, присвоив значение системной переменной <code>dp</code> (например, <code>dp=0</code>); системную переменную <code>dp</code> можно задавать и считывать; подробнее см. список системных переменных.</li>
+<li>Команда <code>page</code> — это команда перехода. Код, написанный после команды <code>page</code>, будет проигнорирован и не получит возможности выполниться.</li>
+</ol>
+<pre><code class="language-text">page pageid
+</code></pre>
+<p><code>pageid</code>: ID страницы или имя страницы.</p>
+<pre><code class="language-text">page 0
+</code></pre>
+<p>Пример 1: обновить страницу с ID 0.</p>
+<pre><code class="language-text">page main
+</code></pre>
+<p>Пример 2: обновить страницу с именем main.</p>
+<h2 id="2-ref">2. ref — перерисовать элемент управления</h2>
+<h3 id="_6">Примечание</h3>
+<p>Если элемент управления перекрыт содержимым, нарисованным командами GUI, или другим элементом управления и его нужно снова показать, используйте <code>ref</code> для перерисовки.</p>
+<pre><code class="language-text">ref obj
+</code></pre>
+<p><code>obj</code>: ID элемента управления или имя элемента управления.</p>
+<pre><code class="language-text">ref 1
+</code></pre>
+<p>Пример 1: перерисовать элемент управления с ID 1.</p>
+<pre><code class="language-text">ref t0
+</code></pre>
+<p>Пример 2: перерисовать элемент управления с именем t0.</p>
+<h2 id="3-click">3. click — активировать событие нажатия / отпускания элемента управления</h2>
+<h3 id="_7">Примечание</h3>
+<p>События нажатия / отпускания элемента управления автоматически активируются при касании экрана; если требуется активировать их вручную без касания, достаточно использовать команду <code>click</code>.</p>
+<pre><code class="language-text">click obj,event
+</code></pre>
+<p><code>obj</code>: ID элемента управления или имя элемента управления.</p>
+<p><code>event</code>: номер события: 0 — отпускание, 1 — нажатие.</p>
+<pre><code class="language-text">click b0,1
+</code></pre>
+<p>Пример 1: активировать событие нажатия элемента управления с именем b0.</p>
+<pre><code class="language-text">click 2,0
+</code></pre>
+<p>Пример 2: активировать событие отпускания элемента управления с ID 2.</p>
+<h2 id="4-get">4. get — получить значение переменной / константы с форматированием</h2>
+<h3 id="_8">Примечание</h3>
+<ol>
+<li>При получении командой <code>get</code> значения переменной строкового типа возвращаемые данные имеют вид <code>0X70</code> + внутренний код строки + завершитель; если тип числовой (например, свойство <code>val</code> индикатора выполнения), устройство возвращает <code>0X71</code> + 4-байтовые шестнадцатеричные данные переменной (тип <code>int</code>) + завершитель. Числовые данные хранятся в порядке little-endian (то есть младший байт впереди, старший — сзади).</li>
+<li>Команду <code>get</code> можно отправить через последовательный порт, а также записать в пользовательский код в интерфейсе редактирования программы для ПК, чтобы экран самостоятельно отправлял переменную (при такой активной отправке можно с помощью команды <code>printh</code> добавить впереди пользовательский идентификатор, чтобы сообщить микроконтроллеру, какому элементу управления принадлежит эта переменная).</li>
+<li>Команда <code>get</code> и команда <code>print</code> очень похожи; единственное отличие в том, что данные, возвращаемые <code>get</code>, имеют начальный идентификатор (<code>0x70</code> или <code>0x71</code>) и завершитель (<code>0xff 0xff 0xff</code>), а у <code>print</code> их нет.</li>
+<li>Конкретный формат возвращаемых данных см. в таблице «Формат данных, возвращаемых устройством последовательного HMI» далее в этом документе.</li>
+</ol>
+<pre><code class="language-text">get att
+</code></pre>
+<p><code>att</code>: имя переменной.</p>
+<pre><code class="language-text">get t0.txt
+</code></pre>
+<p>Пример 1: вернуть значение свойства <code>txt</code> элемента управления t0.</p>
+<pre><code class="language-text">get j0.val
+</code></pre>
+<p>Пример 2: вернуть значение свойства <code>val</code> элемента управления j0.</p>
+<pre><code class="language-text">get "123"
+</code></pre>
+<p>Пример 3: вернуть строковую константу "123".</p>
+<pre><code class="language-text">get 123
+</code></pre>
+<p>Пример 4: вернуть числовую константу: 123.</p>
+<h2 id="5-prints">5. prints — вывести переменную / константу в последовательный порт</h2>
+<h3 id="_9">Примечание</h3>
+<ol>
+<li>При отправке переменной строкового типа с помощью <code>prints</code> устройство напрямую возвращает внутренний код строки; если тип числовой (например, свойство <code>val</code> индикатора выполнения), устройство напрямую возвращает 4-байтовые целочисленные данные переменной (данные Hex, способ хранения — little-endian, то есть младший байт впереди).</li>
+<li>При получении данных с помощью команды <code>prints</code> устройство отправляет только содержимое данных, без начального идентификатора и без завершителя.</li>
+<li>Команду <code>prints</code> можно использовать вместе с командой <code>printh</code>, чтобы добавить впереди пользовательский идентификатор и сообщить микроконтроллеру, какому элементу управления принадлежит эта переменная.</li>
+<li>Команда <code>prints</code> и команда <code>get</code> очень похожи; разница в том, что данные, отправляемые <code>get</code>, имеют начальный идентификатор (<code>0x70</code> или <code>0x71</code>) и завершитель (<code>0xff 0xff 0xff</code>), а у <code>prints</code> их нет; однако после <code>prints</code> можно и далее с помощью команды <code>printh</code> добавлять любые пользовательские идентификаторы.</li>
+</ol>
+<pre><code class="language-text">prints att,lenth
+</code></pre>
+<p><code>att</code>: имя переменной.</p>
+<p><code>lenth</code>: длина отправки (0 — автоматическая длина).</p>
+<pre><code class="language-text">prints t0.txt,0
+</code></pre>
+<p>Пример 1: отправить значение свойства <code>txt</code> элемента управления t0; длина равна фактической длине.</p>
+<pre><code class="language-text">prints j0.val,0
+</code></pre>
+<p>Пример 2: отправить значение свойства <code>val</code> элемента управления j0; длина по умолчанию — 4-байтовые целочисленные данные, хранение в little-endian.</p>
+<pre><code class="language-text">prints "123",0
+</code></pre>
+<p>Пример 3: отправить строковую константу "123", то есть: <code>0x31 0x32 0x33</code>.</p>
+<pre><code class="language-text">prints 123,0
+</code></pre>
+<p>Пример 4: отправить числовую константу 123, то есть: <code>0x7b 0x00 0x00 0x00</code>.</p>
+<pre><code class="language-text">prints 123,1
+</code></pre>
+<p>Пример 5: отправить младший 1 байт данных числовой константы 123, то есть: <code>0x7b</code>.</p>
+<h2 id="6-printh-hex">6. printh — вывести Hex в последовательный порт</h2>
+<h3 id="_10">Примечание</h3>
+<ol>
+<li>При отправке данных командой <code>printh</code> устройство отправляет только указанные символы, не отправляет начальный символ, не отправляет пробелы и не отправляет завершающий символ.</li>
+<li>Между каждой группой символов в параметре должен быть обязательно и только один пробел; в шестнадцатеричном строковом выражении поддерживаются как прописные, так и строчные буквы.</li>
+<li><code>printh</code> может отправлять только константы и не может отправлять переменные; для переменных нужно использовать команду <code>prints</code>.</li>
+</ol>
+<pre><code class="language-text">printh hex
+</code></pre>
+<p><code>hex</code>: шестнадцатеричное строковое выражение символов, которые необходимо отправить.</p>
+<pre><code class="language-text">printh d0 a0
+</code></pre>
+<p>Пример: заставить устройство отправить два байта <code>0xd0 0xa0</code>.</p>
+<h2 id="7-vis">7. vis — скрыть / показать элемент управления</h2>
+<h3 id="_11">Примечание</h3>
+<p>Первый параметр, равный 255, означает все элементы управления текущей страницы, например:</p>
+<pre><code class="language-text">vis 255,0
+</code></pre>
+<p>(Скрыть все элементы управления текущей страницы.)</p>
+<pre><code class="language-text">vis 255,1
+</code></pre>
+<p>(Показать все элементы управления текущей страницы.)</p>
+<pre><code class="language-text">vis obj,state
+</code></pre>
+<p><code>obj</code>: имя элемента управления или ID элемента управления.</p>
+<p><code>state</code>: состояние (0 или 1).</p>
+<pre><code class="language-text">vis b0,0
+</code></pre>
+<p>Пример 1: скрыть элемент управления b0.</p>
+<pre><code class="language-text">vis b0,1
+</code></pre>
+<p>Пример 2: показать элемент управления b0.</p>
+<pre><code class="language-text">vis 1,0
+</code></pre>
+<p>Пример 3: скрыть элемент управления с ID 1.</p>
+<pre><code class="language-text">vis 1,1
+</code></pre>
+<p>Пример 4: показать элемент управления с ID 1.</p>
+<h2 id="8-tsw">8. tsw — разрешение сенсорного ввода для элемента управления</h2>
+<h3 id="_12">Примечание</h3>
+<p>Первый параметр, равный 255, означает все элементы управления текущей страницы, например:</p>
+<pre><code class="language-text">tsw 255,0
+</code></pre>
+<p>(Сенсорный ввод для всех элементов управления текущей страницы отключён.)</p>
+<pre><code class="language-text">tsw 255,1
+</code></pre>
+<p>(Сенсорный ввод для всех элементов управления текущей страницы включён.)</p>
+<pre><code class="language-text">tsw obj,state
+</code></pre>
+<p><code>obj</code>: имя элемента управления или ID элемента управления.</p>
+<p><code>state</code>: состояние (0 или 1).</p>
+<pre><code class="language-text">tsw b0,0
+</code></pre>
+<p>Пример 1: отключить сенсорный ввод для элемента управления с именем b0.</p>
+<pre><code class="language-text">tsw b0,1
+</code></pre>
+<p>Пример 2: включить сенсорный ввод для элемента управления с именем b0.</p>
+<pre><code class="language-text">tsw 1,0
+</code></pre>
+<p>Пример 3: отключить сенсорный ввод для элемента управления с ID 1.</p>
+<pre><code class="language-text">tsw 1,1
+</code></pre>
+<p>Пример 4: включить сенсорный ввод для элемента управления с ID 1.</p>
+<h2 id="9-randset">9. randset — установка диапазона случайных чисел</h2>
+<h3 id="_13">Примечание</h3>
+<ol>
+<li>Перед использованием случайных чисел необходимо один раз задать командой <code>randset</code> диапазон генерации случайных чисел; если диапазон не задан, по умолчанию минимум равен 0, максимум — 2147483647. После задания диапазона каждое считывание системной переменной <code>rand</code> будет давать одно случайное число.</li>
+<li>Каждый установленный командой <code>randset</code> диапазон действует постоянно, пока после повторного включения питания или сброса устройства не будут восстановлены значения по умолчанию.</li>
+<li>Тип данных устанавливаемого диапазона случайных чисел — <code>int</code> (то есть минимум -2147483648, максимум 2147483647).</li>
+</ol>
+<pre><code class="language-text">randset minval,maxval
+</code></pre>
+<p><code>minval</code>: минимальное значение.</p>
+<p><code>maxval</code>: максимальное значение.</p>
+<pre><code class="language-text">ranset 1,100
+</code></pre>
+<p>Пример: установить текущий диапазон генерации случайных чисел от минимума 1 до максимума 100.</p>
+<h2 id="10-add">10. add — добавить данные в элемент управления «кривая»</h2>
+<h3 id="_14">Примечание</h3>
+<ol>
+<li>Данные кривой могут быть только 8-битными: минимум 0, максимум 255.</li>
+<li>Каждая страница поддерживает не более 4 элементов управления «кривая»; каждый элемент управления «кривая» поддерживает не более 4 каналов. Данные можно отправлять непрерывно, при этом элемент управления автоматически отображает данные с прокруткой по горизонтали. Во время отправки данных также можно в любой момент изменять свойства элемента управления, например в любой момент изменять цвет переднего плана или цвет фона каждого канала.</li>
+</ol>
+<pre><code class="language-text">add objid,ch,val
+</code></pre>
+<p><code>objid</code>: ID-номер элемента управления «кривая» (здесь обязательно указывается ID-номер; использование имени элемента управления не поддерживается).</p>
+<p><code>ch</code>: номер канала элемента управления «кривая».</p>
+<p><code>val</code>: данные (максимум 255, минимум 0).</p>
+<pre><code class="language-text">add 1,0,30
+</code></pre>
+<p>Пример 1: добавить данные 30 в канал 0 элемента управления «кривая» с ID 1.</p>
+<pre><code class="language-text">add 1,1,n0.val
+</code></pre>
+<p>Пример 2: добавить данные <code>n0.val</code> в канал 1 элемента управления «кривая» с ID 1.</p>
+<h2 id="11-cle">11. cle — очистка данных в элементе управления «кривая»</h2>
+<h3 id="_15">Примечание</h3>
+<ol>
+<li>Номер канала 255 означает очистку данных всех каналов данного элемента управления «кривая».</li>
+</ol>
+<pre><code class="language-text">cle objid,ch
+</code></pre>
+<p><code>objid</code>: ID-номер элемента управления «кривая» (здесь обязательно указывается ID-номер; использование имени элемента управления не поддерживается).</p>
+<p><code>ch</code>: номер канала элемента управления «кривая» (255 означает все каналы).</p>
+<pre><code class="language-text">cle 1,0
+</code></pre>
+<p>Пример 1: очистить данные канала 0 элемента управления «кривая» с ID 1.</p>
+<pre><code class="language-text">cle 1,255
+</code></pre>
+<p>Пример 2: очистить данные всех каналов элемента управления «кривая» с ID 1.</p>
+<h2 id="12-addt">12. addt — команда прозрачной передачи данных кривой</h2>
+<h3 id="_16">Примечание</h3>
+<ol>
+<li>Данные кривой поддерживают только 8-битные данные: минимум 0, максимум 255. Максимальный объём данных, передаваемых за один сеанс прозрачной передачи, — 1024 байта.</li>
+<li>После отправки команды прозрачной передачи пользователю необходимо дождаться ответа устройства, прежде чем начинать передачу данных. После получения команды прозрачной передачи устройству требуется примерно 5 мс на подготовку данных инициализации прозрачной передачи (если до выполнения команды прозрачной передачи в буфере последовательного порта находится много других команд, это время будет больше). Когда устройство завершит инициализацию прозрачной передачи, оно отправит пользователю данные о готовности к прозрачной передаче (<code>0XFE</code> + завершитель), означающие, что устройство готово и с этого момента можно начинать передачу данных. Данные прозрачной передачи — это чистые шестнадцатеричные данные: строки больше не используются, завершитель также не требуется. Только после приёма указанного объёма данных устройство восстановит состояние приёма команд; в противном случае оно будет оставаться в состоянии прозрачной передачи данных. После завершения передачи данных устройство отправит пользователю маркер окончания (<code>0XFD</code> + завершитель).</li>
+<li>До завершения передачи указанного объёма данных прозрачной передачи кривая не обновляется; сразу после завершения прозрачной передачи она автоматически обновится.</li>
+</ol>
+<pre><code class="language-text">addt objid,ch,qyt
+</code></pre>
+<p><code>objid</code>: ID-номер элемента управления «кривая» (здесь обязательно указывается ID-номер; использование имени элемента управления не поддерживается).</p>
+<p><code>ch</code>: номер канала в элементе управления «кривая».</p>
+<p><code>qyt</code>: количество точек данных, передаваемых в этот раз методом прозрачной передачи.</p>
+<pre><code class="language-text">addt 1,0,100
+</code></pre>
+<p>Пример: элемент управления «кривая» с ID 1 переходит в режим прозрачной передачи данных; количество передаваемых точек — 100.</p>
+<h2 id="13-doevents">13. doevents — передать системе управление для обновления экрана</h2>
+<h3 id="_17">Примечание</h3>
+<ol>
+<li>При выполнении процесса с большим количеством команд или оператора цикла, выполняющегося длительное время, всё управление системой полностью занимается этим процессом. До завершения процесса, хотя соответствующие данные в памяти можно произвольно нормально читать и записывать, экран не обновляет отображение. После добавления <code>doevents</code> можно передать управление обновлению экрана: после выполнения <code>doevents</code> экран обновит все изменённые элементы управления, а после завершения обновления управление вернётся текущему процессу, и он продолжит выполнение. Это предотвращает появление на экране состояния ложного зависания.</li>
+<li><code>doevents</code> в большинстве случаев используется вместе с операторами <code>while</code> или <code>for</code>; порядок использования см. в примерах операторов <code>while</code> или <code>for</code>.</li>
+</ol>
+<pre><code class="language-text">doevents
+</code></pre>
+<pre><code class="language-text">doevents
+</code></pre>
+<p>Пример: эта команда не требует параметров.</p>
+<h2 id="14-sendme-id">14. sendme — отправить ID текущей страницы в последовательный порт</h2>
+<h3 id="_18">Примечание</h3>
+<p>Получив эту команду, устройство немедленно отправит ID-номер текущей страницы в последовательный порт. Если требуется автоматически отправлять ID страницы при каждом обновлении страницы, достаточно записать оператор <code>sendme</code> в событие инициализации страницы. Формат отправки см. в таблице «Формат данных, возвращаемых устройством последовательного HMI», приведённой далее в этом документе.</p>
+<pre><code class="language-text">sendme
+</code></pre>
+<pre><code class="language-text">sendme
+</code></pre>
+<p>Пример 1: эта команда не требует параметров.</p>
+<h2 id="15-covx">15. covx — преобразование типа переменной</h2>
+<h3 id="_19">Примечание</h3>
+<ol>
+<li><code>lenth</code> всегда обозначает длину строки: при преобразовании числа в строку — это длина целевой переменной, при преобразовании строки в число — длина исходной переменной.</li>
+<li>Если типы целевой и исходной переменных совпадают, преобразование завершается неудачей.</li>
+</ol>
+<pre><code class="language-text">covx att1,att2,lenth,format
+</code></pre>
+<p><code>att1</code>: исходная переменная.</p>
+<p><code>att2</code>: целевая переменная.</p>
+<p><code>lenth</code>: длина строки (0 — автоматическая длина, ненулевое значение — фиксированная длина).</p>
+<p><code>format</code>: объявление числового типа (0 — число; 1 — денежный; 2 — Hex).</p>
+<pre><code class="language-text">covx h0.val,t0.txt,0,0
+</code></pre>
+<p>Пример 1: преобразовать числовую переменную <code>val</code> ползунка h0 в десятичную числовую строку и присвоить её строковой переменной <code>txt</code> элемента управления t0; длина — автоматическая.</p>
+<pre><code class="language-text">covx t0.txt,h0.val,0,0
+</code></pre>
+<p>Пример 2: преобразовать десятичную числовую строку переменной <code>txt</code> элемента управления t0 в число и присвоить его числовой переменной <code>val</code> ползунка h0; длина — автоматическая.</p>
+<h2 id="16-strlen">16. strlen — определение длины строковой переменной в символах</h2>
+<h3 id="_20">Примечание</h3>
+<ol>
+<li><code>strlen</code> определяет длину в символах, а <code>btlen</code> — длину в байтах; например, для одного китайского иероглифа <code>btlen</code> даёт длину 2 байта, а <code>strlen</code> — 1 символ.</li>
+<li>Проверяемая переменная должна иметь строковый тип, а переменная для записи результата — числовой тип, иначе будет выдана ошибка.</li>
+</ol>
+<pre><code class="language-text">strlen att0,att1
+</code></pre>
+<p><code>att0</code>: строковая переменная, подлежащая проверке.</p>
+<p><code>att1</code>: переменная, в которую записывается результат проверки.</p>
+<pre><code class="language-text">strlen t0.txt,n0.val
+</code></pre>
+<p>Пример: присвоить переменной <code>n0.val</code> фактическую длину строковой переменной <code>t0.txt</code> в символах.</p>
+<h2 id="17-btlen">17. btlen — определение длины строковой переменной в байтах</h2>
+<h3 id="_21">Примечание</h3>
+<ol>
+<li><code>btlen</code> определяет длину в байтах, а <code>strlen</code> — длину в символах; например, для одного китайского иероглифа <code>btlen</code> даёт длину 2 байта, а <code>strlen</code> — 1 символ.</li>
+<li>Проверяемая переменная должна иметь строковый тип, а переменная для записи результата — числовой тип, иначе будет выдана ошибка.</li>
+</ol>
+<pre><code class="language-text">btlen att0,att1
+</code></pre>
+<p><code>att0</code>: строковая переменная, подлежащая проверке.</p>
+<p><code>att1</code>: переменная, в которую записывается результат проверки.</p>
+<pre><code class="language-text">btlen t0.txt,n0.val
+</code></pre>
+<p>Пример: присвоить переменной <code>n0.val</code> фактическую длину строковой переменной <code>t0.txt</code> в байтах.</p>
+<h2 id="18-substr">18. substr — выделение подстроки из строки</h2>
+<pre><code class="language-text">substr att0,att1,star,lenth
+</code></pre>
+<p><code>att0</code>: исходная переменная (должна быть строковой переменной).</p>
+<p><code>att1</code>: целевая переменная (должна быть строковой переменной).</p>
+<p><code>star</code>: начальная позиция символа в исходной переменной.</p>
+<p><code>lenth</code>: длина извлекаемой строки.</p>
+<pre><code class="language-text">substr t0.txt,t1.txt,0,2
+</code></pre>
+<p>Пример: извлечь 2 символа начиная с позиции 0 в t0.txt и присвоить их t1.txt.</p>
+<h2 id="19-spstr">19. spstr — разделение строки</h2>
+<pre><code class="language-text">spstr src,dec,key,index
+</code></pre>
+<p><code>src</code>: исходная переменная (должна быть строковой переменной).</p>
+<p><code>dec</code>: целевая переменная (должна быть строковой переменной).</p>
+<p><code>key</code>: строка-разделитель (должна быть строковой переменной).</p>
+<p><code>index</code>: номер извлекаемой части (после разделения строки <code>src</code> строкой <code>key</code> взять содержимое части с номером <code>index</code> и присвоить переменной <code>dec</code>).</p>
+<p>Пример: символьное содержимое <code>data0.txt</code>: <code>aaaa^bbbb^cccc^dddd</code>.</p>
+<p>Выполняемая команда:</p>
+<pre><code class="language-text">spstr data0.txt,t0.txt,"^",2
+</code></pre>
+<p>Результат выполнения: содержимое <code>t0.txt</code> — <code>cccc</code>.</p>
+<h2 id="20-touch_j">20. touch_j — калибровка сенсорного экрана</h2>
+<h3 id="_22">Примечание</h3>
+<p>Все устройства откалиброваны на заводе; обычно эта функция не требуется.</p>
+<pre><code class="language-text">touch_j
+</code></pre>
+<pre><code class="language-text">touch_j
+</code></pre>
+<p>Пример 1: вход в функцию калибровки сенсорного экрана; эта команда не требует параметров.</p>
+<h2 id="21-ref_stop">21. ref_stop — приостановить обновление экрана</h2>
+<h3 id="_23">Примечание</h3>
+<ol>
+<li>После приостановки обновления экрана все операторы продолжат разбираться и выполняться, соответствующие операции присваивания свойств также будут работать нормально, но элементы управления на экране не будут обновляться: при изменении любого свойства любого элемента управления отображение не будет обновляться автоматически (при этом само свойство уже изменено). Только после получения устройством команды возобновления обновления (<code>ref_star</code>) изменённые элементы управления немедленно обновятся на экране.</li>
+<li>После приостановки обновления даже использование команды <code>ref</code> не приводит к немедленному обновлению: только при выполнении команды <code>ref_star</code> система обновит всё одновременно. Однако все команды рисования GUI (например, рисование точки, линии, окружности и т. п.) не подвержены этому влиянию и отображаются сразу.</li>
+</ol>
+<pre><code class="language-text">ref_stop
+</code></pre>
+<pre><code class="language-text">ref_stop
+</code></pre>
+<p>Пример: эта команда не требует параметров.</p>
+<h2 id="22-ref_star">22. ref_star — возобновить обновление экрана</h2>
+<h3 id="_24">Примечание</h3>
+<p>Эта команда используется совместно с <code>ref_stop</code>.</p>
+<h2 id="23-com_stop">23. com_stop — приостановить выполнение команд последовательного порта</h2>
+<h3 id="_25">Примечание</h3>
+<ol>
+<li>После приостановки выполнения команд последовательного порта устройство продолжит принимать команды, но не будет их выполнять: все они помещаются в буфер команд, пока не поступит команда <code>com_star</code>. После этого устройство выполнит все команды, начиная с команды, на которой выполнение было приостановлено, и до текущей.</li>
+<li>При использовании функции приостановки и возобновления выполнения команд оцените, достаточны ли размер буфера последовательного порта вашего устройства и максимальное количество команд в очереди буфера команд для числа команд, которые требуется буферизовать. Оба этих параметра можно найти в таблице параметров в техническом описании приобретённого устройства.</li>
+</ol>
+<pre><code class="language-text">com_stop
+</code></pre>
+<pre><code class="language-text">com_stop
+</code></pre>
+<p>Пример 1: эта команда не требует параметров.</p>
+<h2 id="24-com_star">24. com_star — возобновить выполнение команд последовательного порта</h2>
+<h3 id="_26">Примечание</h3>
+<ol>
+<li>После получения этой команды устройство выполнит все команды, начиная с команды, на которой выполнение было приостановлено, и до текущей.</li>
+<li>При использовании функции приостановки и возобновления выполнения команд оцените, достаточны ли размер буфера последовательного порта вашего устройства и максимальное количество команд в очереди буфера команд для числа команд, которые требуется буферизовать. Оба этих параметра можно найти в таблице параметров в техническом описании приобретённого устройства.</li>
+</ol>
+<pre><code class="language-text">com_star
+</code></pre>
+<pre><code class="language-text">com_star
+</code></pre>
+<p>Пример 1: эта команда не требует параметров.</p>
+<h2 id="25-code_c">25. code_c — очистить все ещё не выполненные команды в буфере команд последовательного порта</h2>
+<p>Немедленно очищает все ещё не выполненные команды в буфере команд последовательного порта.</p>
+<pre><code class="language-text">code_c
+</code></pre>
+<pre><code class="language-text">code_c
+</code></pre>
+<p>Пример 1: эта команда не требует параметров.</p>
+<h2 id="26-rest">26. rest — сброс</h2>
+<pre><code class="language-text">rest
+</code></pre>
+<pre><code class="language-text">rest
+</code></pre>
+<p>Пример: эта команда не требует параметров.</p>
+<h2 id="27-wepo-eeprom">27. wepo — записать переменную в пользовательскую область хранения (EEPROM)</h2>
+<p>(Поддерживается только аппаратурой с пользовательской памятью.)</p>
+<h3 id="_27">Примечание</h3>
+<ol>
+<li>Если записываемое содержимое является строковой переменной, объём, занимаемый в области хранения, равен максимальному числу символов этой переменной +1; если записываемое содержимое является строковой константой, объём, занимаемый в области хранения, равен фактическому числу символов этой строковой константы +1.</li>
+<li>Если записываемое содержимое является числовым значением переменной или числовой константой, объём, занимаемый в области хранения, всегда составляет 4 байта.</li>
+<li>При выполнении операций чтения и записи пользовательской области хранения обязательно заранее спланируйте расположение области данных, чтобы перемежение позиций не привело к перезаписи и повреждению данных.</li>
+</ol>
+<pre><code class="language-text">wepo att,add
+</code></pre>
+<p><code>att</code>: переменная/константа.</p>
+<p><code>add</code>: позиция в пользовательской области хранения (отсчёт с 0).</p>
+<pre><code class="language-text">wepo t0.txt,10
+</code></pre>
+<p>Пример 1: записать содержимое t0.txt в позицию 10 пользовательской области хранения; объём, занимаемый в области хранения, равен максимальному заданному значению t0.txt +1, то есть размеру, задаваемому свойством <code>txt-maxl</code> элемента t0, +1.</p>
+<pre><code class="language-text">wepo "abcd",10
+</code></pre>
+<p>Пример 2: записать строку "abcd" в позицию 10 пользовательской области хранения; в области хранения она занимает 5 байт.</p>
+<pre><code class="language-text">wepo 125,10
+</code></pre>
+<p>Пример 3: записать числовое значение 125 в позицию 10 пользовательской области хранения; в области хранения оно занимает 4 байта.</p>
+<h2 id="28-repo-eepro">28. repo — прочитать данные из пользовательской области хранения (EEPRO) в переменную</h2>
+<p>(Поддерживается только аппаратурой с пользовательской памятью.)</p>
+<h3 id="_28">Примечание</h3>
+<ol>
+<li>Если считываемое содержимое является строковой переменной, объём считываемых из области хранения данных равен максимальному числу символов этой переменной +1.</li>
+<li>Если считываемое содержимое является числовым значением переменной, объём считываемых из области хранения данных всегда составляет 4 байта.</li>
+<li>При выполнении операций чтения и записи пользовательской области хранения обязательно заранее спланируйте расположение области данных, чтобы перемежение позиций не привело к перезаписи и повреждению данных.</li>
+</ol>
+<pre><code class="language-text">repo att,add
+</code></pre>
+<p><code>att</code>: целевая переменная.</p>
+<p><code>add</code>: позиция в пользовательской области хранения (отсчёт с 0).</p>
+<pre><code class="language-text">repo t0.txt,10
+</code></pre>
+<p>Пример 1: считать данные из позиции 10 пользовательской области хранения в переменную t0.txt; объём считываемых из области хранения данных равен максимальному заданному значению t0.txt +1, то есть размеру, задаваемому свойством <code>txt-maxl</code> элемента t0, +1.</p>
+<pre><code class="language-text">repo n0.val,10
+</code></pre>
+<p>Пример 2: считать данные из позиции 10 пользовательской области хранения в n0.val; объём считываемых из области хранения данных составляет 4 байта.</p>
+<h2 id="29-wept-eeprom">29. wept — записать данные прозрачной передачи в пользовательскую область хранения (EEPROM)</h2>
+<p>(Поддерживается только аппаратурой с пользовательской памятью.)</p>
+<h3 id="_29">Примечание</h3>
+<ol>
+<li>После отправки команды прозрачной передачи пользователю необходимо дождаться ответа устройства, прежде чем начинать передачу данных. После получения команды прозрачной передачи устройству требуется примерно 5 мс на подготовку данных инициализации прозрачной передачи (если до выполнения команды прозрачной передачи в буфере последовательного порта находится много других команд, это время будет больше). Когда устройство завершит инициализацию прозрачной передачи, оно отправит пользователю данные о готовности к прозрачной передаче (<code>0XFE</code> + завершитель), означающие, что устройство готово и с этого момента можно начинать передачу данных. Данные прозрачной передачи — это чистые шестнадцатеричные данные: строки больше не используются, завершитель также не требуется. Только после приёма указанного объёма данных устройство восстановит состояние приёма команд; в противном случае оно будет оставаться в состоянии прозрачной передачи данных. После завершения передачи данных устройство отправит пользователю маркер окончания (<code>0XFD</code> + завершитель).</li>
+</ol>
+<pre><code class="language-text">wept add,lenth
+</code></pre>
+<p><code>add</code>: позиция в пользовательской области хранения (отсчёт с 0).</p>
+<p><code>lenth</code>: длина прозрачной передачи.</p>
+<pre><code class="language-text">wept 10,30
+</code></pre>
+<p>Пример: передать методом прозрачной передачи 30 байт данных для сохранения в позицию 10 EEPROM; занимаемое пространство — 10–39.</p>
+<h2 id="30-rept">30. rept — прочитать данные из пользовательской области хранения и передать их методом прозрачной передачи в последовательный порт</h2>
+<p>(Поддерживается только аппаратурой с пользовательской памятью.)</p>
+<h3 id="_30">Примечание</h3>
+<p>Независимо от того, являются ли данные в области хранения строкой или числом, устройство считывает их в шестнадцатеричном виде и отправляет в последовательный порт указанное количество байт, при этом завершитель не отправляется.</p>
+<pre><code class="language-text">rept add,lenth
+</code></pre>
+<p><code>add</code>: позиция в пользовательской области хранения (отсчёт с 0).</p>
+<p><code>lenth</code>: длина считываемых и передаваемых методом прозрачной передачи данных.</p>
+<pre><code class="language-text">rept 10,30
+</code></pre>
+<p>Пример: считать 30 байт из позиции 10 пользовательской области хранения и передать их методом прозрачной передачи в последовательный порт.</p>
+<h2 id="31-cfgpio-io">31. cfgpio — настройка режима расширенного IO</h2>
+<p>(Поддерживается только аппаратурой с расширенным IO.)</p>
+<h3 id="_31">Примечание</h3>
+<ol>
+<li>В серии K0 только <code>io4-io7</code> поддерживают выход PWM, в серии X5 только <code>io6-io7</code> поддерживают выход PWM; остальные IO не поддерживают его. Настройка других IO в режим PWM вызовет ошибку.</li>
+<li>При использовании режима входа с привязкой к событию элемента управления привязать можно только элемент управления текущей страницы в момент выполнения данной настройки; нельзя привязать элемент управления другой страницы (даже элемент управления, занимающий глобальную память). После привязки элемента управления текущей страницы при повторном обновлении страницы или переключении на другую страницу привязанное событие перестанет срабатывать, поэтому при каждом обновлении страницы необходимо выполнять привязку заново. Наиболее подходящим является размещение кода привязки в событии предварительной инициализации страницы.</li>
+</ol>
+<pre><code class="language-text">cfgpio id,state,obj
+</code></pre>
+<p><code>id</code>: номер расширенного IO.</p>
+<p><code>state</code>: режим настройки (0 — режим входа с подтяжкой, 1 — режим входа с привязкой к событию элемента управления, 2 — режим двухтактного выхода, 3 — режим выхода PWM, 4 — режим открытого стока).</p>
+<p><code>obj</code>: имя или ID элемента управления, к которому выполняется привязка (этот параметр действителен только при настройке режима входа с привязкой к событию элемента управления; в остальных режимах недействителен).</p>
+<pre><code class="language-text">cfgpio 0,0,0
+</code></pre>
+<p>Пример 1: настроить io0 как вход с подтяжкой; после настройки этого режима в любой момент можно с помощью системной переменной <code>pio0</code> прочитать текущий уровень входа, например: <code>n0.val=pio0</code>.</p>
+<pre><code class="language-text">cfgpio 1,2,0
+</code></pre>
+<p>Пример 2: настроить io1 как двухтактный выход; после настройки этого режима в любой момент можно с помощью системной переменной <code>pio1</code> управлять текущим уровнем выхода, например: <code>pio1=1</code>.</p>
+<pre><code class="language-text">cfgpio 2,1,b0
+</code></pre>
+<p>Пример 3: настроить io2 как вход с привязкой к событию элемента управления; привязанный элемент управления — b0; после настройки этого режима ниспадающий фронт на io2 вызовет событие нажатия элемента управления b0, а нарастающий фронт вызовет событие отпускания элемента управления b0.</p>
+<pre><code class="language-text">cfgpio 4,3,0
+</code></pre>
+<p>Пример 4: настроить io4 как выход PWM; перед настройкой необходимо сначала задать скважность, то есть системную переменную <code>pwm4</code>.</p>
+<h2 id="32-crcrest-crc">32. crcrest — сбросить начальное значение CRC</h2>
+<h3 id="_32">Примечание</h3>
+<ol>
+<li>После сброса для проверки указанных данных можно использовать <code>crcputs</code>, <code>crcputh</code> или <code>crcputu</code>; после завершения проверки прочитайте системную переменную <code>crcval</code>, чтобы получить результат проверки.</li>
+<li>Полный пример кода CRC-проверки см. в разделе «Использование CRC для проверки данных в программе».</li>
+</ol>
+<pre><code class="language-text">crcrest crctype,initval
+</code></pre>
+<p><code>crctype</code>: тип CRC-проверки (должен быть 1 — метод проверки Modbus crc16).</p>
+<p><code>initval</code>: начальное значение (обычно 0xffff).</p>
+<pre><code class="language-text">crcrest 1,0xffff
+</code></pre>
+<p>Пример 1: сбросить начальное значение CRC в 0xffff для последующей проверки данных.</p>
+<h2 id="33-crcputs-crc-">33. crcputs — CRC-проверка переменной / константы</h2>
+<h3 id="_33">Примечание</h3>
+<ol>
+<li>Для проверки указанных данных используйте <code>crcputs</code>, <code>crcputh</code> или <code>crcputu</code>; после завершения проверки прочитайте системную переменную <code>crcval</code>, чтобы получить результат проверки.</li>
+<li>Полный пример кода CRC-проверки см. в разделе «Использование CRC для проверки данных в программе».</li>
+</ol>
+<pre><code class="language-text">crcputs att,length
+</code></pre>
+<p><code>att</code>: имя переменной.</p>
+<p><code>length</code>: длина проверяемых данных (0 — автоматическая длина).</p>
+<pre><code class="language-text">crcputs t0.txt,0
+</code></pre>
+<p>Пример 1: CRC-проверка строковой переменной t0.txt.</p>
+<pre><code class="language-text">crcputs "abc",0
+</code></pre>
+<p>Пример 2: CRC-проверка строковой константы "abc".</p>
+<h2 id="34-crcputh-crc-hex">34. crcputh — CRC-проверка группы Hex</h2>
+<h3 id="_34">Примечание</h3>
+<ol>
+<li>Для проверки указанных данных используйте <code>crcputs</code>, <code>crcputh</code> или <code>crcputu</code>; после завершения проверки прочитайте системную переменную <code>crcval</code>, чтобы получить результат проверки.</li>
+<li>Полный пример кода CRC-проверки см. в разделе «Использование CRC для проверки данных в программе».</li>
+</ol>
+<pre><code class="language-text">crcputh Hex
+</code></pre>
+<p><code>Hex</code>: шестнадцатеричное строковое выражение проверяемых данных (каждый байт отделяется пробелом).</p>
+<pre><code class="language-text">crcputh 03 25
+</code></pre>
+<p>Пример 1: CRC-проверка hex: 0x03,0x25.</p>
+<h2 id="35-crcputu-crc-recmod1">35. crcputu — CRC-проверка фрагмента данных буфера последовательного порта (действует при recmod=1)</h2>
+<h3 id="_35">Примечание</h3>
+<ol>
+<li>Для проверки указанных данных используйте <code>crcputs</code>, <code>crcputh</code> или <code>crcputu</code>; после завершения проверки прочитайте системную переменную <code>crcval</code>, чтобы получить результат проверки.</li>
+<li>Полный пример кода CRC-проверки см. в разделе «Использование CRC для проверки данных в программе».</li>
+</ol>
+<pre><code class="language-text">crcputu star,length
+</code></pre>
+<p><code>star</code>: начальная позиция данных в буфере последовательного порта.</p>
+<p><code>length</code>: длина проверяемых данных.</p>
+<pre><code class="language-text">crcputu 0,22
+</code></pre>
+<p>Пример 1: проверить первые 22 байта буфера последовательного порта (действует при recmod=1).</p>
+<h2 id="36-setlayer">36. setlayer — изменить порядок слоёв элемента управления во время работы</h2>
+<p>(Поддерживается только в сериях X3, X5.)</p>
+<pre><code class="language-text">setlayer obj0,obj1
+</code></pre>
+<p><code>obj0</code>: ID или имя элемента управления, для которого нужно изменить слой.</p>
+<p><code>obj1</code>: ID или имя элемента управления (элемент управления <code>obj0</code> помещается выше этого элемента управления; значение этого параметра 0 означает поместить элемент управления <code>obj0</code> ниже всех элементов управления, значение 255 — выше всех элементов управления).</p>
+<pre><code class="language-text">setlayer n0,b0
+</code></pre>
+<p>Пример 1: поместить элемент управления n0 выше слоя b0.</p>
+<pre><code class="language-text">setlayer n0,255
+</code></pre>
+<p>Пример 2: поместить элемент управления n0 на самый верхний слой.</p>
+<h2 id="37-move">37. move — перемещение элемента управления</h2>
+<p>(Поддерживается только в сериях X3, X5.)</p>
+<h3 id="_36">Примечание</h3>
+<p>Можно одновременно записать несколько команд move с разными приоритетами; система будет перемещать элементы в порядке приоритета. Сначала выполняются перемещения с более высоким приоритетом; только после завершения перемещения запускается команда следующего приоритета.</p>
+<pre><code class="language-text">move obj,starx,stary,endx,endy,first,time
+</code></pre>
+<p><code>obj</code>: имя или ID элемента управления.</p>
+<p><code>starx</code>: начальная координата X.</p>
+<p><code>stary</code>: начальная координата Y.</p>
+<p><code>endx</code>: конечная координата X.</p>
+<p><code>endy</code>: конечная координата Y.</p>
+<p><code>first</code>: приоритет (0–100, чем больше число, тем выше приоритет).</p>
+<p><code>time</code>: время перемещения (единица измерения — мс).</p>
+<pre><code class="language-text">move t0,0,0,200,200,0,300
+</code></pre>
+<p>Пример: элемент управления t0 перемещается из координат (0,0) в координаты (200,200), приоритет — 0, время — 300 мс.</p>
+<h2 id="38-play">38. play — воспроизведение аудио</h2>
+<p>(Поддерживается только в сериях X3, X5.)</p>
+<h3 id="_37">Примечание</h3>
+<ol>
+<li>Команда <code>play</code> используется только для настройки и запуска воспроизведения аудио; для паузы и остановки используйте системные переменные <code>audio0</code>, <code>audio1</code>.</li>
+<li>Команда <code>play</code> управляет аудиоканалом, независимым от видео; с аудиоканалом, используемым в видео, он не связан и конфликтов не создаёт.</li>
+<li>Функция воспроизведения аудио является глобальной и не принадлежит какой-либо странице, поэтому после запуска команды <code>play</code> аудио продолжит воспроизводиться даже при переходе на другую страницу. Если требуется остановить воспроизведение после ухода со страницы, можно в событии ухода со страницы использовать системные переменные <code>audio0</code>/<code>audio1</code>, чтобы отключить или приостановить воспроизведение аудио в указанном канале.</li>
+</ol>
+<pre><code class="language-text">play ch,audio,loop
+</code></pre>
+<p><code>ch</code>: номер аудиоканала.</p>
+<p><code>audio</code>: ID аудио.</p>
+<p><code>loop</code>: цикличность воспроизведения.</p>
+<pre><code class="language-text">play 1,3,0
+</code></pre>
+<p>Пример: воспроизвести аудиофайл с ID 3 на аудиоканале 1 без циклического повторения.</p>
+<h2 id="39-twfile">39. twfile — передача файла через последовательный порт методом прозрачной передачи</h2>
+<p>(Поддерживается только в сериях X3, X5.)</p>
+<h3 id="_38">Примечание</h3>
+<ol>
+<li>Чтобы использовать файловую систему памяти, необходимо сначала задать её размер в параметрах конфигурации проекта; в новом проекте размер файловой системы памяти по умолчанию равен 0, то есть использовать её невозможно.</li>
+<li>Подробную логику прозрачной передачи файлов см. в документе «Подробное описание расширенных приложений и специальных команд»; нажмите здесь, чтобы перейти на страницу с подробным описанием.</li>
+</ol>
+<pre><code class="language-text">twfile filepath,filesize
+</code></pre>
+<p><code>filepath</code>: путь к целевому файлу (например, <code>"ram/0.jpg"</code> или <code>"sd0/1.jpg"</code>).</p>
+<p><code>filesize</code>: размер файла.</p>
+<pre><code class="language-text">twfile "ram/0.jpg",10345
+</code></pre>
+<p>Пример: передать методом прозрачной передачи файл размером 10345 в файловую систему памяти, имя файла — <code>"0.jpg"</code>.</p>
+<pre><code class="language-text">twfile "sd0/a.jpg",10345
+</code></pre>
+<p>Пример: передать методом прозрачной передачи файл размером 10345 в корневой каталог SD-карты, имя файла — <code>"a.jpg"</code>.</p>
+<h2 id="40-delfile">40. delfile — удалить файл</h2>
+<p>(Поддерживается только в сериях X3, X5.)</p>
+<h3 id="_39">Примечание</h3>
+<p>Чтобы использовать файловую систему памяти, необходимо сначала задать её размер в параметрах конфигурации проекта; в новом проекте размер файловой системы памяти по умолчанию равен 0, то есть использовать её невозможно.</p>
+<pre><code class="language-text">delfile filepath
+</code></pre>
+<p><code>filepath</code>: путь к файлу (например, <code>"ram/0.jpg"</code> или <code>"sd0/1.jpg"</code>).</p>
+<pre><code class="language-text">delfile "ram/0.jpg"
+</code></pre>
+<p>Пример 1: удалить файл <code>"0.jpg"</code> из файловой системы памяти.</p>
+<pre><code class="language-text">delfile "sd0/a.jpg"
+</code></pre>
+<p>Пример 2: удалить файл <code>"a.jpg"</code> из корневого каталога SD-карты.</p>
+<h2 id="41-refile">41. refile — переименовать файл</h2>
+<p>(Поддерживается только в сериях X3, X5.)</p>
+<h3 id="_40">Примечание</h3>
+<p>Чтобы использовать файловую систему памяти, необходимо сначала задать её размер в параметрах конфигурации проекта; в новом проекте размер файловой системы памяти по умолчанию равен 0, то есть использовать её невозможно.</p>
+<pre><code class="language-text">refile srcfilepath,decfilepat
+</code></pre>
+<p><code>srcfilepath</code>: путь к исходному файлу.</p>
+<p><code>decfilepath</code>: путь к целевому файлу.</p>
+<pre><code class="language-text">refile "ram/0.jpg","ram/1.jpg"
+</code></pre>
+<p>Пример 1: переименовать файл 0.jpg в файловой системе памяти в 1.jpg.</p>
+<pre><code class="language-text">refile "sd0/a.jpg","sd0/b.jpg"
+</code></pre>
+<p>Пример 2: переименовать файл a.jpg в корневом каталоге SD-карты в b.jpg.</p>
+<h2 id="42-findfile">42. findfile — поиск файла</h2>
+<p>(Поддерживается только в сериях X3, X5.)</p>
+<h3 id="_41">Примечание</h3>
+<p>Чтобы использовать файловую систему памяти, необходимо сначала задать её размер в параметрах конфигурации проекта; в новом проекте размер файловой системы памяти по умолчанию равен 0, то есть использовать её невозможно.</p>
+<pre><code class="language-text">findfile filepath,att
+</code></pre>
+<p><code>filepath</code>: путь к файлу.</p>
+<p><code>att</code>: переменная, в которую записывается результат поиска; она должна быть числовой (0 — поиск не удался; 1 — поиск успешен).</p>
+<pre><code class="language-text">findfile "ram/0.jpg",va0.val
+</code></pre>
+<p>Пример 1: найти файл 0.jpg в файловой системе памяти и вернуть результат в <code>va0.val</code>.</p>
+<pre><code class="language-text">findfile "sd0/a.jpg",sys0
+</code></pre>
+<p>Пример 2: найти файл a.jpg в корневом каталоге SD-карты и вернуть результат в <code>sys0</code>.</p>
+<h2 id="43-rdfile">43. rdfile — чтение файла методом прозрачной передачи</h2>
+<p>(Поддерживается только в сериях X3, X5.)</p>
+<h3 id="_42">Примечание</h3>
+<ol>
+<li>Чтобы использовать файловую систему памяти, необходимо сначала задать её размер в параметрах конфигурации проекта; в новом проекте размер файловой системы памяти по умолчанию равен 0, то есть использовать её невозможно.</li>
+<li>Алгоритм проверки CRC16 — MODBUS CRC16; нажмите здесь, чтобы просмотреть код справочной функции. Алгоритм проверки CRC32 — стандартный CRC32.</li>
+</ol>
+<pre><code class="language-text">rdfile filepath,addr,size,crc
+</code></pre>
+<p><code>filepath</code>: путь к файлу.</p>
+<p><code>addr</code>: начальный адрес данных файла.</p>
+<p><code>size</code>: размер данных, считываемых методом прозрачной передачи <strong>(если значение равно 0, возвращаются 4-байтовые целочисленные данные в формате little-endian, представляющие размер файла)</strong>.</p>
+<p><code>crc</code>: настройка добавления контрольного кода CRC в конец данных (0 — без CRC; 1 — CRC16; 10 — CRC32).</p>
+<pre><code class="language-text">rdfile "ram/0.jpg",0,10,1
+</code></pre>
+<p>Пример 1: начиная с позиции 0 данных файла <code>"0.jpg"</code> в файловой системе памяти, прочитать 10 байт и передать их методом прозрачной передачи в последовательный порт, добавив в конец данных контрольный код CRC16. Всего 10+2=12 байт.</p>
+<pre><code class="language-text">rdfile "sd0/a.jpg",0,10,10
+</code></pre>
+<p>Пример 2: начиная с позиции 0 данных файла <code>"a.jpg"</code> в корневом каталоге SD-карты, прочитать 10 байт и передать их методом прозрачной передачи в последовательный порт, добавив в конец данных контрольный код CRC32. Всего 10+4=14 байт.</p>
+<h2 id="44-newfile">44. newfile — создать файл</h2>
+<p>(Поддерживается только в сериях X3, X5.)</p>
+<h3 id="_43">Примечание</h3>
+<ol>
+<li>Чтобы использовать файловую систему памяти, необходимо сначала задать её размер в параметрах конфигурации проекта; в новом проекте размер файловой системы памяти по умолчанию равен 0, то есть использовать её невозможно.</li>
+</ol>
+<pre><code class="language-text">newfile filepath,size
+</code></pre>
+<p><code>filepath</code>: путь к файлу (например, <code>"sd0/1.txt"</code>).</p>
+<p><code>size</code>: размер файла (в байтах, максимум 2147483647).</p>
+<pre><code class="language-text">newfile "ram/0.txt",4096
+</code></pre>
+<p>Пример 1: создать в файловой системе памяти файл с именем <code>"0.txt"</code> размером 4096 байт.</p>
+<pre><code class="language-text">newfile "sd0/1.txt",4096
+</code></pre>
+<p>Пример 2: создать в корневом каталоге SD-карты файл с именем <code>"1.jpg"</code> размером 4096 байт.</p>
+<h2 id="45-newdir">45. newdir — создать папку</h2>
+<p>(Поддерживается только в сериях X3, X5.)</p>
+<h3 id="_44">Примечание</h3>
+<ol>
+<li>Файловая система памяти не поддерживает подкаталоги; SD-карта поддерживает подкаталоги; путь к каталогу должен заканчиваться на <code>/</code>.</li>
+</ol>
+<pre><code class="language-text">newdir dir
+</code></pre>
+<p><code>dir</code>: каталог папки (например, <code>"sd0/newfolder/"</code>).</p>
+<pre><code class="language-text">newdir "sd0/a/"
+</code></pre>
+<p>Пример: создать в корневом каталоге SD-карты подкаталог с именем a.</p>
+<h2 id="46-deldir">46. deldir — удалить папку</h2>
+<p>(Поддерживается только в сериях X3, X5.)</p>
+<h3 id="_45">Примечание</h3>
+<ol>
+<li>Файловая система памяти не поддерживает подкаталоги; SD-карта поддерживает подкаталоги; путь к каталогу должен заканчиваться на <code>/</code>.</li>
+</ol>
+<pre><code class="language-text">deldir dir
+</code></pre>
+<p><code>dir</code>: каталог папки (например, <code>"sd0/newfolder/"</code>).</p>
+<pre><code class="language-text">deldir "sd0/a/"
+</code></pre>
+<p>Пример: удалить в корневом каталоге SD-карты подкаталог с именем a.</p>
+<h2 id="47-redir">47. redir — переименовать папку</h2>
+<p>(Поддерживается только в сериях X3, X5.)</p>
+<h3 id="_46">Примечание</h3>
+<ol>
+<li>Файловая система памяти не поддерживает подкаталоги; SD-карта поддерживает подкаталоги; путь к каталогу должен заканчиваться на <code>/</code>.</li>
+</ol>
+<pre><code class="language-text">redir srcdir,decdir
+</code></pre>
+<p><code>srcdir</code>: каталог исходной папки (например, <code>"sd0/newfoldersrc/"</code>).</p>
+<p><code>decdir</code>: каталог целевой папки (например, <code>"sd0/newfolderdec/"</code>).</p>
+<pre><code class="language-text">redir "sd0/a/", "sd0/b/"
+</code></pre>
+<p>Пример: переименовать в корневом каталоге SD-карты подкаталог с именем a в b.</p>
+<h2 id="48-finddir">48. finddir — поиск папки</h2>
+<p>(Поддерживается только в сериях X3, X5.)</p>
+<h3 id="_47">Примечание</h3>
+<ol>
+<li>Файловая система памяти не поддерживает подкаталоги; SD-карта поддерживает подкаталоги; путь к каталогу должен заканчиваться на <code>/</code>.</li>
+</ol>
+<pre><code class="language-text">finddir dir,att
+</code></pre>
+<p><code>dir</code>: каталог папки (например, <code>"sd0/newfolder/"</code>).</p>
+<p><code>att</code>: переменная, в которую записывается результат поиска (0 — поиск не удался; 1 — поиск успешен; эта переменная должна быть числового типа).</p>
+<pre><code class="language-text">finddir "sd0/a/",sys0
+</code></pre>
+<p>Пример: найти в корневом каталоге SD-карты подкаталог a и вернуть результат в <code>sys0</code>.</p>
+<h1 id="gui_1">Подробное описание команд рисования GUI</h1>
+<h3 id="_48">Примечание</h3>
+<p>Команды рисования GUI применяются главным образом в следующих случаях:</p>
+<p>когда программа редактирования интерфейса для ПК не может реализовать некоторые ваши особые требования к отображению, используйте команды GUI, чтобы нарисовать необходимое изображение самостоятельно и добиться желаемого эффекта отображения. В большинстве случаев эти команды рисования на самом деле не нужны: большинство приложений можно реализовать с помощью операций с элементами управления в программе редактирования интерфейса.</p>
+<h2 id="1-cls">1. cls — команда очистки экрана</h2>
+<h3 id="_49">Примечание</h3>
+<ol>
+<li>Чтобы узнать таблицу кодов цветов, поддерживаемых устройством, см. «Таблицу кодов цветов последовательного HMI», следующую за этой таблицей.</li>
+<li>Все параметры цвета во всех командах данной таблицы команд могут задаваться как кодовыми обозначениями цветов, поддерживаемыми устройством, так и десятичными значениями цвета.</li>
+</ol>
+<pre><code class="language-text">cls color
+</code></pre>
+<p><code>color</code>: десятичное значение цвета или код цвета.</p>
+<pre><code class="language-text">cls 1024
+</code></pre>
+<p>Пример 1: очистить экран цветом с десятичным значением 1024.</p>
+<pre><code class="language-text">cls RED
+</code></pre>
+<p>Пример 2: очистить экран цветом с кодом RED (RED обозначает красный).</p>
+<h2 id="2-pic">2. pic — команда вывода изображения</h2>
+<pre><code class="language-text">pic x,y,picid
+</code></pre>
+<p><code>x</code>: начальная координата x.</p>
+<p><code>y</code>: начальная координата y.</p>
+<p><code>picid</code>: ID изображения.</p>
+<pre><code class="language-text">pic 10,20,0
+</code></pre>
+<p>Пример 1: в позиции с координатами (10,20) вывести изображение с ID 0 из файла ресурсов.</p>
+<pre><code class="language-text">pic 40,50,1
+</code></pre>
+<p>Пример 2: в позиции с координатами (40,50) вывести изображение с ID 1 из файла ресурсов.</p>
+<h2 id="3-picq">3. picq — команда вывода фрагмента изображения</h2>
+<h3 id="_50">Примечание</h3>
+<p>Данная команда требует, чтобы изображение было полноэкранным, иначе вырезанное изображение будет не таким, как нужно. Область вырезаемого фрагмента на изображении и область вывода на экране перекрываются.</p>
+<pre><code class="language-text">picq x,y,w,h,pici
+</code></pre>
+<p><code>dx</code>: начальная координата x на экране.</p>
+<p><code>y</code>: начальная координата y на экране.</p>
+<p><code>w</code>: ширина области.</p>
+<p><code>h</code>: высота области.</p>
+<p><code>picid</code>: ID изображения.</p>
+<pre><code class="language-text">picq 20,50,30,20,0
+</code></pre>
+<p>Пример 1: вырезать из изображения 0 область с начальными координатами (0,0), шириной 30 и высотой 20 и вывести её на экран; начальные координаты вывода на экране — (20,50).</p>
+<h2 id="4-xpic">4. xpic — расширенная команда вывода фрагмента изображения</h2>
+<pre><code class="language-text">xpic x,y,w,h,x0,y0,picid
+</code></pre>
+<p><code>x</code>: начальная координата x на экране.</p>
+<p><code>y</code>: начальная координата y на экране.</p>
+<p><code>w</code>: ширина области.</p>
+<p><code>h</code>: высота области.</p>
+<p><code>x0</code>: начальная координата x на изображении.</p>
+<p><code>y0</code>: начальная координата y на изображении.</p>
+<p><code>picid</code>: ID изображения.</p>
+<pre><code class="language-text">xpic 20,50,30,20,40,15,0
+</code></pre>
+<p>Пример 1: вырезать из изображения 0 область с начальными координатами (40,15), шириной 30 и высотой 20 и вывести её на экран; начальные координаты вывода на экране — (20,50).</p>
+<h2 id="5-xstr">5. xstr — команда вывода текста</h2>
+<h3 id="_51">Примечание</h3>
+<ol>
+<li>После превышения заданной ширины <code>w</code> символы автоматически переносятся на новую строку; если после переноса до <code>h</code> остались невыведенные символы, они игнорируются.</li>
+<li>Описание значений цвета см. в примечании к команде <code>cls</code>.</li>
+</ol>
+<pre><code class="language-text">xstr x,y,w,h,fontid,pointcolor,backcolor,xcenter,ycenter,sta,string
+</code></pre>
+<p><code>x</code>: начальная координата x.</p>
+<p><code>y</code>: начальная координата y.</p>
+<p><code>w</code>: ширина области.</p>
+<p><code>h</code>: высота области.</p>
+<p><code>fontid</code>: ID библиотеки шрифтов.</p>
+<p><code>pointcolor</code>: цвет шрифта.</p>
+<p><code>backcolor</code>: цвет фона (когда <code>sta</code> задан как фрагмент изображения или изображение, <code>backcolor</code> означает ID изображения).</p>
+<p><code>xcenter</code>: горизонтальное выравнивание (0 — по левому краю, 1 — по центру, 2 — по правому краю).</p>
+<p><code>ycenter</code>: вертикальное выравнивание (0 — по верхнему краю, 1 — по центру, 2 — по нижнему краю).</p>
+<p><code>sta</code>: способ заполнения фона (0 — фрагмент изображения, 1 — однотонный цвет, 2 — изображение, 3 — без фона; когда <code>sta</code> задан как фрагмент изображения или изображение, <code>backcolor</code> означает ID изображения).</p>
+<p><code>string</code>: содержимое строки.</p>
+<pre><code class="language-text">xstr 0,0,100,30,1,RED,BLACK,1,1,1,"Китай"
+</code></pre>
+<p>Пример 1: с использованием библиотеки шрифтов 1 в области с начальными координатами (0,0), шириной 100 и высотой 30 вывести «Китай»; цвет шрифта — RED, цвет фона — BLACK (если фон не нужен, то есть требуется вариант без фона, можно установить параметр <code>sta</code> равным 3), горизонтальное выравнивание — по центру, вертикальное выравнивание — также по центру.</p>
+<h2 id="6-fill">6. fill — команда заливки области</h2>
+<h3 id="_52">Примечание</h3>
+<p>Описание значений цвета см. в примечании к команде <code>cls</code>.</p>
+<pre><code class="language-text">fill x,y,w,h,color
+</code></pre>
+<p><code>x</code>: начальная координата x.</p>
+<p><code>y</code>: начальная координата y.</p>
+<p><code>w</code>: ширина области.</p>
+<p><code>h</code>: высота области.</p>
+<p><code>color</code>: цвет заливки.</p>
+<pre><code class="language-text">fill 0,0,100,30,RED
+</code></pre>
+<p>Пример 1: в области с начальными координатами (0,0), шириной 100 и высотой 30 выполнить заливку цветом RED.</p>
+<h2 id="7-line">7. line — команда рисования линии</h2>
+<h3 id="_53">Примечание</h3>
+<p>Описание значений цвета см. в примечании к команде <code>cls</code>.</p>
+<pre><code class="language-text">line x,y,x2,y2,color
+</code></pre>
+<p><code>x</code>: начальная координата x.</p>
+<p><code>y</code>: начальная координата y.</p>
+<p><code>x2</code>: конечная координата x.</p>
+<p><code>y2</code>: конечная координата y.</p>
+<p><code>color</code>: цвет линии.</p>
+<pre><code class="language-text">line 0,0,100,100,RED
+</code></pre>
+<p>Пример 1: нарисовать линию цветом RED между координатами (0,0) и (100,100).</p>
+<h2 id="8-draw">8. draw — нарисовать прямоугольник</h2>
+<h3 id="_54">Примечание</h3>
+<ol>
+<li><code>draw</code> рисует незаполненный прямоугольник; если нужен заполненный сплошной прямоугольник, используйте непосредственно команду заливки области <code>fill</code>.</li>
+<li>Описание значений цвета см. в примечании к команде <code>cls</code>.</li>
+</ol>
+<pre><code class="language-text">draw x,y,x2,y2,color
+</code></pre>
+<p><code>x</code>: начальная координата x.</p>
+<p><code>y</code>: начальная координата y.</p>
+<p><code>x2</code>: конечная координата x.</p>
+<p><code>y2</code>: конечная координата y.</p>
+<p><code>color</code>: цвет линии.</p>
+<pre><code class="language-text">draw 0,0,100,100,RED
+</code></pre>
+<p>Пример 1: нарисовать прямоугольник, верхний левый угол которого находится в точке (0,0), а нижний правый — в точке (100,100), цвет — RED.</p>
+<h2 id="9-cir">9. cir — нарисовать незаполненный круг</h2>
+<h3 id="_55">Примечание</h3>
+<p>Описание значений цвета см. в примечании к команде <code>cls</code>.</p>
+<pre><code class="language-text">cir x,y,r,color
+</code></pre>
+<p><code>x</code>: координата x центра круга.</p>
+<p><code>y</code>: координата y центра круга.</p>
+<p><code>r</code>: радиус.</p>
+<p><code>color</code>: цвет линии.</p>
+<pre><code class="language-text">cir 100,100,30,RED
+</code></pre>
+<p>Пример 1: нарисовать незаполненный круг с центром в точке (100,100) и радиусом 30, цвет — RED.</p>
+<h2 id="10-cirs">10. cirs — нарисовать заполненный круг</h2>
+<h3 id="_56">Примечание</h3>
+<p>Описание значений цвета см. в примечании к команде <code>cls</code>.</p>
+<p>Подсказка: все параметры цвета во всех командах данной таблицы команд могут задаваться как кодовыми обозначениями цветов, поддерживаемыми устройством, так и десятичными значениями цвета.</p>
+<pre><code class="language-text">cirs x,y,r,color
+</code></pre>
+<p><code>x</code>: координата x центра круга.</p>
+<p><code>y</code>: координата y центра круга.</p>
+<p><code>r</code>: радиус.</p>
+<p><code>color</code>: цвет заливки.</p>
+<pre><code class="language-text">cirs 100,100,30,RED
+</code></pre>
+<p>Пример 1: нарисовать заполненный круг с центром в точке (100,100) и радиусом 30, цвет заливки — RED.</p>
+<h1 id="hmi_1">Синтаксис HMI</h1>
+<h2 id="_57">Оглавление</h2>
+<ol>
+<li>Операции присваивания</li>
+<li>Вычислительные операции</li>
+<li>Межстраничные операции со свойствами элементов управления</li>
+<li>Логические операторы HMI</li>
+</ol>
+<h1 id="1">1. Операции присваивания</h1>
+<p>● Все операции присваивания можно записать в событие элемента управления в режиме редактирования в программе для ПК или передать через последовательный порт (при передаче через последовательный порт не забудьте добавить завершитель из трёх <code>0xff</code>).</p>
+<h3 id="_58">Присваивание строковому свойству</h3>
+<pre><code class="language-text">t0.txt="123"     присвоить свойству txt элемента t0 значение "123"
+t0.txt=t1.txt    присвоить свойству txt элемента t0 значение свойства txt элемента t1
+</code></pre>
+<p><strong>Ниже приведены неверные варианты присваивания:</strong></p>
+<pre><code class="language-text">t0.txt=123       Причина ошибки: свойство txt элемента t0 имеет строковый тип; при присваивании константы свойству строкового типа необходимо заключать её в двойные кавычки
+t0.txt=h0.val    Причина ошибки: свойство val элемента h0 имеет числовой тип; его нельзя присвоить свойству строкового типа
+</code></pre>
+<h3 id="_59">Присваивание числовому свойству</h3>
+<pre><code class="language-text">n0.val=123       присвоить свойству val элемента n0 значение 123
+n0.val=h0.val    присвоить свойству val элемента n0 значение свойства val элемента h0
+dim=80           присвоить системной переменной dim значение 80 (яркость подсветки сразу становится равной 80)
+baud=115200      присвоить системной переменной baud значение 115200 (скорость передачи экрана сразу становится равной 115200)
+n0.val=baud      присвоить свойству val элемента n0 значение системной переменной текущей скорости передачи экрана
+</code></pre>
+<p><strong>Ниже приведены неверные варианты присваивания:</strong></p>
+<pre><code class="language-text">n0.val="123"     Причина ошибки: свойство val элемента n0 имеет числовой тип; при присваивании константы свойству числового типа не должно быть двойных кавычек
+n0.val=t0.txt    Причина ошибки: свойство txt элемента t0 имеет строковый тип; его нельзя присвоить свойству числового типа
+</code></pre>
+<p><strong>Полезное напоминание:</strong></p>
+<ol>
+<li>На данный момент только свойство txt имеет строковый тип, все остальные свойства имеют числовой тип.</li>
+<li>Строковый и числовой типы можно взаимно преобразовывать при присваивании с помощью команды <code>covx</code>; подробнее см. описание команды <code>covx</code> в наборе команд.</li>
+</ol>
+<h1 id="2">2. Вычислительные операции</h1>
+<p><strong>1. Во всех операциях не поддерживается приоритет умножения и деления, не поддерживается также приоритет скобок; вычисления выполняются в едином порядке слева направо. Обратите на это особое внимание.</strong></p>
+<p>● Все вычислительные операции можно записать в событие элемента управления в режиме редактирования в программе для ПК или передать через последовательный порт (при передаче через последовательный порт не забудьте добавить завершитель из трёх <code>0xff</code>).</p>
+<h3 id="_60">Вычислительные операции с переменными числового типа</h3>
+<p>Поддерживаемые операторы:</p>
+<pre><code class="language-text">+ - * / % &amp; | ^ &lt;&lt; &gt;&gt;
+</code></pre>
+<p><strong>Пример:</strong></p>
+<pre><code class="language-text">n0.val=n0.val+n1.val+2
+n0.val++
+n0.val+=2
+n0.val=n1.val%3
+n0.val=h0.val*10
+n0.val*=10
+n0.val=n1.val&amp;3
+n0.val=n1.val^5
+.....
+</code></pre>
+<p><strong>1. Ниже приведены неверные варианты записи операций:</strong></p>
+<pre><code class="language-text">n0.val=t0.txt+1    Причина ошибки: переменная числового типа должна участвовать в операции с переменной числового типа, а результат должен присваиваться переменной числового типа
+n0.val=1+"2"       Причина ошибки: переменная числового типа должна участвовать в операции с переменной числового типа, а результат должен присваиваться переменной числового типа
+</code></pre>
+<h3 id="_61">Вычислительные операции с переменными строкового типа</h3>
+<p><strong>Оператор "+"</strong></p>
+<p><strong>Пример:</strong></p>
+<pre><code class="language-text">t0.txt="1"+"2"
+t0.txt=t0.txt+t1.txt
+t0.txt+="abc"+"xy"
+</code></pre>
+<p><strong>Ниже приведены неверные варианты записи операций:</strong></p>
+<pre><code class="language-text">t0.txt=1+2    Причина ошибки: 1 и 2 — это числовые константы; переменная строкового типа может складываться только со строковой константой/переменной и не может складываться с числовой константой/переменной
+</code></pre>
+<pre><code class="language-text">t0.txt=t0.txt+h0.val    Причина ошибки: h0.val — это числовая переменная; её нельзя складывать со строковой переменной
+</code></pre>
+<p><strong>Оператор "-"</strong></p>
+<p><strong>Пример:</strong></p>
+<pre><code class="language-text">t0.txt=t0.txt-1     удалить из t0.txt последний 1 символ
+t0.txt=t0.txt-3     удалить из t0.txt последние 3 символа
+t0.txt-=n0.val      удалить из t0.txt последние n0.val символов
+</code></pre>
+<p><strong>В операциях со строковыми переменными "-" означает удаление, поэтому при использовании "-" после строковой переменной должны стоять "-" и числовая константа/переменная, задающая количество удаляемых символов; здесь есть отличие от использования "+". При использовании "+" должна использоваться операция строка + строка; при использовании "-" — операция строка - число.</strong></p>
+<h1 id="3">3. Межстраничные операции со свойствами элементов управления</h1>
+<p>В большинстве случаев мы работаем со свойствами элементов управления текущей страницы; если необходимо работать со свойствами элементов управления других страниц, используйте следующий синтаксис:</p>
+<pre><code class="language-text">[страница].[элемент].[свойство]=XXX
+</code></pre>
+<p><strong>Пример:</strong></p>
+<pre><code class="language-text">main.t0.txt="123"          присвоить свойству txt элемента t0 страницы main значение "123"
+main.t0.txt=set.t3.txt     присвоить свойству txt элемента t0 страницы main значение свойства txt элемента t3 страницы set
+set.t4.txt="abc"           присвоить свойству txt элемента t4 страницы set значение "abc"
+</code></pre>
+<p><strong>Особое внимание:</strong> при межстраничной работе со свойствами элементов управления, как при чтении, так и при присваивании, свойство vscope элемента управления, над которым выполняется операция, должно быть установлено в значение «глобальное» (по умолчанию — «частное»), иначе операция завершится неудачно.</p>
+<h1 id="4-hmi">4. Логические операторы HMI</h1>
+<p>● <strong>Примечание:</strong> все логические операторы можно записывать только в события элемента управления в режиме редактирования в программе для ПК; передача логических операторов через последовательный порт не поддерживается.</p>
+<h2 id="1-if">1. Оператор if</h2>
+<p><strong>Пример 1:</strong> (Если t0.txt равно "123456", переключиться на страницу 1.)</p>
+<pre><code class="language-text">if(t0.txt=="123456")
+{
+  page 1
+}
+</code></pre>
+<p><strong>Пример 2:</strong> (Если t0.txt не равно "a" и не равно "b", переключиться на страницу 1.)</p>
+<pre><code class="language-text">if(t0.txt!="a"&amp;&amp;t0.txt!="b")
+{
+  page 1
+}
+</code></pre>
+<p><strong>Пример 3:</strong> (Если t0.txt равно "a" или равно "b", переключиться на страницу 1.)</p>
+<pre><code class="language-text">if(t0.txt=="a"||t0.txt=="b")
+{
+  page 1
+}
+</code></pre>
+<p><strong>Пример 4:</strong> (Следующие операторы, записанные в событие нажатия кнопки b0, будут переключать содержимое txt элемента b0 между началом и остановкой.)</p>
+<pre><code class="language-text">if(b0.txt=="Старт")
+{
+  b0.txt="Стоп"
+}else
+{
+  b0.txt="Старт"
+}
+</code></pre>
+<p><strong>Пример 5:</strong> (Следующие операторы, записанные в событие нажатия кнопки b0, будут переключать содержимое txt элемента b0 между 1, 2 и 3.)</p>
+<pre><code class="language-text">if(b0.txt=="1")
+{
+  b0.txt="2"
+}else if(b0.txt=="2")
+{
+  b0.txt="3"
+}else
+{
+  b0.txt="1"
+}
+</code></pre>
+<h3 id="_62">Примечание</h3>
+<ol>
+<li>Для переменных числового типа поддерживаются:</li>
+</ol>
+<pre><code class="language-text">&gt;; &lt;; ==; !=; &gt;=; &lt;=
+</code></pre>
+<ol start="2">
+<li>Для строкового типа поддерживаются только:</li>
+</ol>
+<pre><code class="language-text">==; !=
+</code></pre>
+<ol start="3">
+<li>При проверке if не поддерживается приоритет скобок, например:</li>
+</ol>
+<pre><code class="language-text">if((t0.txt=="a"||t0.txt=="b")&amp;&amp;t1.txt=="1")
+</code></pre>
+<p>Такая запись не поддерживается! Кроме того, не должно быть лишних пробелов.</p>
+<ol start="4">
+<li>При проверке if не допускается выполнение вычислений, например:</li>
+</ol>
+<pre><code class="language-text">if(n0.val+2==3)
+</code></pre>
+<p>Такая запись не поддерживается.</p>
+<h2 id="2-while">2. Оператор while</h2>
+<p><strong>Пример 1:</strong> (Значение n0.val постоянно увеличивается на единицу до 100; в процессе этого увеличения экран не обновляет отображение, пока не завершатся все операторы процесса.)</p>
+<pre><code class="language-text">while(n0.val&lt;100)
+{
+  n0.val++
+}
+</code></pre>
+<p><strong>Пример 2:</strong> (Значение n0.val постоянно увеличивается на единицу до 100; в процессе этого увеличения экран непрерывно обновляет отображение элемента n0.)</p>
+<pre><code class="language-text">while(n0.val&lt;100)
+{
+  n0.val++
+  doevents
+}
+</code></pre>
+<h3 id="_63">Примечание</h3>
+<ol>
+<li>При выполнении процесса с большим числом команд или циклического оператора, выполняющегося длительное время, всё управление системой полностью переходит к этому процессу. До завершения процесса соответствующие данные в памяти можно свободно читать и записывать, однако экран не обновляет отображение. После добавления <code>doevents</code> управление можно передать на обновление экрана: после выполнения <code>doevents</code> экран обновит все изменённые элементы управления, а затем управление вернётся текущему процессу, и он продолжит выполнение. Это предотвращает появление состояния кажущегося зависания экрана.</li>
+<li>Во время цикла while устройство не реагирует на события касания; команды последовательного порта принимаются в буфер, но не выполняются, пока не завершатся все операторы текущего процесса. Используйте с осторожностью, чтобы не войти в бесконечный цикл.</li>
+</ol>
+<h2 id="3-for">3. Оператор for</h2>
+<p><strong>Пример 1:</strong> (Значение n0.val постоянно увеличивается на единицу до 100; в процессе этого увеличения экран не обновляет отображение, пока не завершатся все операторы процесса.)</p>
+<pre><code class="language-text">for(n0.val=0;n0.val&lt;100;n0.val++)
+{
+}
+</code></pre>
+<p><strong>Пример 2:</strong> (Значение n0.val постоянно увеличивается на единицу до 100; в процессе этого увеличения экран непрерывно обновляет отображение элемента n0.)</p>
+<pre><code class="language-text">for(n0.val=0;n0.val&lt;100;n0.val++)
+{
+  doevents
+}
+</code></pre>
+<h3 id="_64">Примечание</h3>
+<ol>
+<li>При выполнении процесса с большим числом команд или циклического оператора, выполняющегося длительное время, всё управление системой полностью переходит к этому процессу. До завершения процесса соответствующие данные в памяти можно свободно читать и записывать, однако экран не обновляет отображение. После добавления <code>doevents</code> управление можно передать на обновление экрана: после выполнения <code>doevents</code> экран обновит все изменённые элементы управления, а затем управление вернётся текущему процессу, и он продолжит выполнение. Это предотвращает появление состояния кажущегося зависания экрана.</li>
+<li>Во время цикла for устройство не реагирует на события касания; команды последовательного порта принимаются в буфер, но не выполняются, пока не завершатся все операторы текущего процесса. Используйте с осторожностью, чтобы не войти в бесконечный цикл.</li>
+</ol>
+<h1 id="hmi_2">Список системных переменных последовательного HMI</h1>
+<p><strong>Примечание:</strong> все имена переменных записываются строчными буквами.</p>
+<h1 id="hmi_3">Системные переменные последовательного HMI</h1>
+<h2 id="112">Переменные 1–12</h2>
+<table class="variables">
+<thead>
+<tr>
+<th style="text-align: right;">№</th>
+<th>Имя</th>
+<th>Значение</th>
+<th>Пример / примечание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>dp</code></td>
+<td>Текущий ID страницы</td>
+<td><code>1.dp=1</code> (установить текущую страницу 1, эквивалентно <code>page 1</code>)<br><code>2.prints dp,0</code> (отправить ID текущей страницы в последовательный порт)<br><code>3.n0.val=dp</code> (присвоить текущий ID страницы переменной <code>n0.val</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>dim</code></td>
+<td>Текущее значение яркости подсветки (0-100)</td>
+<td><code>1.dim=50</code><br><code>2.dim=dim+10</code><br><code>3.dim=dim-10</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>dims</code></td>
+<td>Значение яркости подсветки по умолчанию при включении питания (0-100)</td>
+<td><code>1.dims=50</code><br><code>2.dims=dims+10</code><br><code>3.dims=dims-10</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>baud</code></td>
+<td>Текущее значение скорости передачи (это изменение теряется после отключения питания)</td>
+<td><code>baud=9600</code><br><strong>Примечание:</strong> поддерживаемые устройством скорости передачи: 2400 4800 9600 19200 38400 57600 115200 230400 256000 512000 921600.</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>bauds</code></td>
+<td>Значение скорости передачи по умолчанию при включении питания (сохраняется после отключения питания и остаётся действующим после следующего включения)</td>
+<td><code>bauds=9600</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>spax</code></td>
+<td>Горизонтальный интервал отображения символов (по умолчанию при включении 0)</td>
+<td><code>spax=2</code><br><strong>Примечание:</strong> действует только для символов, выводимых командой <code>xstr</code>; интервал отображения символов, относящихся к элементу управления, определяется внутренними свойствами элемента управления.</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>spay</code></td>
+<td>Вертикальный интервал отображения символов (по умолчанию при включении 0)</td>
+<td><code>spay=2</code><br><strong>Примечание:</strong> действует только для символов, выводимых командой <code>xstr</code>; интервал отображения символов, относящихся к элементу управления, определяется внутренними свойствами элемента управления.</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>thc</code></td>
+<td>Цвет кисти при рисовании касанием</td>
+<td><code>1.thc=RED</code><br><code>2.thc=1024</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><code>thdra</code></td>
+<td>Переключатель функции рисования касанием</td>
+<td><code>thdra=0</code> (выключено)<br><code>thdra=1</code> (включено)</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><code>ussp</code></td>
+<td>Время автоматического перехода в режим сна при отсутствии данных последовательного порта (единица измерения: секунды, минимум 3, максимум 65535, по умолчанию при включении 0 [0 — отключение автоматического перехода в режим сна по тайм-ауту отсутствия данных последовательного порта])</td>
+<td><code>ussp=30</code> (через 30 секунд без данных последовательного порта автоматически войти в режим сна)</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><code>thsp</code></td>
+<td>Время автоматического перехода в режим сна при отсутствии касаний (единица измерения: секунды, минимум 3, максимум 65535, по умолчанию при включении 0 [0 — отключение автоматического перехода в режим сна по тайм-ауту отсутствия касаний])</td>
+<td><code>thsp=30</code> (через 30 секунд без касаний автоматически войти в режим сна)</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><code>thup</code></td>
+<td>Переключатель автоматического пробуждения касанием в режиме сна (по умолчанию при включении 0)</td>
+<td><code>thup=0</code> (после перехода в режим сна касание не пробуждает автоматически)<br><code>thup=1</code> (после перехода в режим сна касание пробуждает автоматически)<br><strong>Примечание:</strong> независимо от того, <code>thup</code> равен 0 или 1, при касании в режиме сна устройство всегда отправляет координаты касания в последовательный порт.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_65">Примеры команд</h3>
+<pre><code>1.dp=1
+2.prints dp,0
+3.n0.val=dp
+
+1.dim=50
+2.dim=dim+10
+3.dim=dim-10
+
+1.dims=50
+2.dims=dims+10
+3.dims=dims-10
+
+baud=9600
+bauds=9600
+spax=2
+spay=2
+1.thc=RED
+2.thc=1024
+thdra=0
+thdra=1
+ussp=30
+thsp=30
+thup=0
+thup=1
+</code></pre>
+<h2 id="1318">Переменные 13–18</h2>
+<table class="variables">
+<thead>
+<tr>
+<th style="text-align: right;">№</th>
+<th>Имя</th>
+<th>Значение</th>
+<th>Пример / примечание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">13</td>
+<td><code>usup</code></td>
+<td>Переключатель автоматического пробуждения по данным последовательного порта в режиме сна (по умолчанию при включении 0)</td>
+<td><code>usup=0</code> (после перехода в режим сна последовательный порт не пробуждает автоматически)<br><code>usup=1</code> (после перехода в режим сна последовательный порт пробуждает автоматически)<br><strong>Примечание:</strong> по умолчанию при включении 0, автоматического пробуждения нет; для пробуждения экрана нужно отправить <code>sleep=0</code>. Если установлено 1, то при получении последовательным портом любых данных устройство немедленно автоматически проснётся.</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td><code>wup</code></td>
+<td>Настройка обновления страницы после пробуждения ото сна</td>
+<td><code>wup=255</code> (по умолчанию при включении; после пробуждения ото сна обновить страницу, которая была перед сном)<br><code>wup=2</code> (после пробуждения ото сна обновить указанную страницу: 2)<br><strong>Примечание:</strong> если устройство уже находится в режиме сна, можно также выполнить присваивание <code>wup=X</code>, переданное через последовательный порт.</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><code>sleep</code></td>
+<td>Сон</td>
+<td><code>sleep=0</code> (выйти из режима сна)<br><code>sleep=1</code> (войти в режим сна)<br><strong>Примечание:</strong> в режиме сна можно выполнять следующие команды: <code>get</code>, <code>print</code>, <code>printh</code>. Также можно выполнять <code>sleep=1</code>, оператор присваивания <code>wup=X</code>; кроме того, поддерживается подключение к ПО верхнего уровня. Остальные команды не выполняются. Если это аппаратура с расширенным IO, то при конфигурации IO с привязкой к событию элемента управления в режиме сна также не будет возникать событие прерывания.</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td><code>bkcmd</code></td>
+<td>Настройка возврата данных об успешном или неуспешном выполнении команд последовательного порта (по умолчанию при включении 2)</td>
+<td><code>bkcmd=0</code> (не возвращать результат)<br><code>bkcmd=1</code> (возвращать только успешный результат)<br><code>bkcmd=2</code> (возвращать только неуспешный результат)<br><code>bkcmd=3</code> (возвращать результат как при успехе, так и при неудаче)<br><strong>Примечание:</strong> эта настройка влияет только на возврат результата успешного или неуспешного выполнения команд последовательного порта. Команды, записанные в файл ресурсов при редактировании интерфейса в ПО верхнего уровня, при ошибке выполнения обязательно возвращают результат ошибки, а при успехе обязательно не возвращают результат выполнения. Эта настройка также не влияет на возврат данных при получении данных элементов управления устройства.</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td><code>sendxy</code></td>
+<td>Переключатель функции отправки координат касания в реальном времени</td>
+<td><code>sendxy=0</code> (выключено)<br><code>sendxy=1</code> (включено)<br><strong>Примечание:</strong> 1. После включения функции отправки при нажатии касанием устройство через последовательный порт отправляет координаты касания. 2. Формат отправки координат см. в таблице «Формат данных, возвращаемых устройством последовательного HMI» после этой таблицы.</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td><code>delay</code></td>
+<td>Задержка</td>
+<td><code>delay=100</code> (заставить устройство приостановиться на 100 мс)<br><strong>Примечание:</strong> после выполнения команды задержки CPU устройства не выполняет никакие команды, но продолжает принимать команды последовательного порта и сохранять их в буфер команд последовательного порта.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_66">Примеры команд</h3>
+<pre><code>usup=0
+usup=1
+wup=255
+wup=2
+sleep=0
+sleep=1
+bkcmd=0
+bkcmd=1
+bkcmd=2
+bkcmd=3
+sendxy=0
+sendxy=1
+delay=100
+</code></pre>
+<h2 id="1922">Переменные 19–22</h2>
+<table class="variables">
+<thead>
+<tr>
+<th style="text-align: right;">№</th>
+<th>Имя</th>
+<th>Значение</th>
+<th>Пример / примечание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">19</td>
+<td><code>rand</code></td>
+<td>Случайное число</td>
+<td><code>dim=rand</code> (присвоить случайное число яркости подсветки)<br><code>n0.val=rand</code> (присвоить случайное число переменной <code>n0.val</code>)<br><strong>Примечание:</strong> 1. Перед использованием случайных чисел необходимо один раз задать диапазон генерации случайных чисел командой <code>randset</code>; если его не задать, по умолчанию минимум 0, максимум 2147483647. После установки диапазона при каждом чтении системной переменной <code>rand</code> будет получаться одно случайное число. 2. Каждый раз, когда диапазон задаётся командой <code>randset</code>, он действует до повторного включения питания или сброса устройства, после чего восстанавливается значение по умолчанию.</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td><code>tch0-tch3</code></td>
+<td>Координаты касания в реальном времени</td>
+<td><code>tch0</code>: текущая координата X касания<br><code>tch1</code>: текущая координата Y касания<br><code>tch2</code>: координата X предыдущего нажатия<br><code>tch3</code>: координата y предыдущего нажатия<br><strong>Примечание:</strong> координаты касания можно только читать, присваивать их нельзя; при отсутствии нажатия данные координат в реальном времени равны 0.</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td><code>addr</code></td>
+<td>Адрес устройства</td>
+<td>Строковая запись: <code>addr=256</code>; HEX-запись: <code>addr=0x0100</code>. Обе записи означают одно и то же и задают один и тот же адрес; после настройки значение сохраняется при отключении питания.<br><strong>Примечание:</strong> 1. Допустимый диапазон адресов — 256-2815 (т.е. 0x0100-0x0aff), 0 — без адреса, 65535 — широковещательный адрес. Широковещательный адрес можно использовать только для широковещательных данных; нельзя настроить устройство на широковещательный адрес. Заводской адрес по умолчанию — 0, т.е. адреса нет. 2. При отправке команды устройству с адресом перед командой необходимо добавить 2 байта данных адреса, отправляемых в hex-виде, 2 байта в little-endian: например, если устройству задан <code>addr=256</code>, то при отправке ему команды перед командой нужно добавить два байта: <code>0x00 0x01</code> (обратите внимание: при настройке используется <code>0x0100</code>, а при отправке команды младший байт идёт первым, поэтому <code>0x00 0x01</code>, что противоположно записи при настройке).</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td><code>crcval</code></td>
+<td>Результат проверки CRC (можно только получить, нельзя задать; перед использованием сначала сбросьте начальное значение командой <code>crcrest</code>)</td>
+<td><code>n0.val=crcval</code> (присвоить текущий результат проверки CRC переменной <code>n0.val</code>)<br><code>prints crcval,2</code> (вывести в последовательный порт младшие 2 разряда текущего результата проверки CRC)<br><strong>Примечание:</strong> 1. Сначала с помощью <code>crcrest</code> сбросьте значение CRC; после сброса можно проверить указанные данные с помощью <code>crcputs</code>, <code>crcputh</code> или <code>crcputu</code>; после завершения проверки прочитайте системную переменную <code>crcval</code>, чтобы получить результат проверки. 2. Полный пример кода проверки CRC см.: «Использование CRC для проверки данных в программе».</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_67">Примеры команд</h3>
+<pre><code>dim=rand
+n0.val=rand
+
+tch0
+tch1
+tch2
+tch3
+
+addr=256
+addr=0x0100
+n0.val=crcval
+prints crcval,2
+</code></pre>
+<h2 id="2327">Переменные 23–27</h2>
+<table class="variables">
+<thead>
+<tr>
+<th style="text-align: right;">№</th>
+<th>Имя</th>
+<th>Значение</th>
+<th>Пример / примечание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">23</td>
+<td><code>rtc0-rtc6</code></td>
+<td>Переменные часов RTC (поддерживаются только аппаратурой с RTC)</td>
+<td><code>n0.val=rtc5</code> (присвоить текущее значение секунд RTC переменной <code>n0.val</code>)<br><code>rtc0=2016</code> (установить год RTC 2016)<br><code>cov rtc5,t0.txt,0</code> (преобразовать текущее значение секунд RTC в <code>t0.txt</code>)<br><strong>Примечание:</strong> 1. <code>rtc0-rtc6</code> обозначают соответственно год, месяц, день, час, минуту, секунду, день недели. 2. <code>rtc6</code> (день недели) — только для чтения. Автоматически вычисляется и формируется по текущим году, месяцу и дню.</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td><code>pio0-pio7</code></td>
+<td>Порты расширенного IO (поддерживаются только аппаратурой с расширенным IO)</td>
+<td><code>pio4=1</code> (установить IO4 в 1)<br><code>n0.val=pio2</code> (присвоить состояние уровня io2 переменной <code>n0.val</code>)<br><code>cov pio3,t0.txt,0</code> (преобразовать состояние уровня io3 в <code>t0.txt</code>)<br><strong>Примечание:</strong> 1. Перед использованием портов pio обязательно сначала сконфигурируйте режим IO командой <code>cfgpio</code>. 2. По умолчанию при включении все расширенные IO находятся в режиме входа с подтяжкой (внутренний подтягивающий резистор 50K).</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td><code>pwm4-pwm7</code></td>
+<td>Скважность расширенного IO (поддерживается только аппаратурой с расширенным IO). В серии K0 PWM поддерживают только io4-io7; в серии X5 PWM поддерживают только io6-io7.</td>
+<td><code>pwm6=30</code> (установить скважность pwm6 равной 30)<br><code>pwm7=90</code> (установить скважность pwm7 равной 90)<br><strong>Примечание:</strong> 1. Минимальное значение скважности 0, максимальное 100, по умолчанию при включении 50. 2. <code>pwm4-pwm7</code> последовательно соответствуют <code>io4-io7</code> расширенного IO. 3. После установки скважности PWM необходимо с помощью <code>cfgpio</code> настроить режим этого IO как режим выхода PWM, тогда соответствующий IO начнёт выводить PWM. После настройки режима PWM скважность можно изменять в любой момент в процессе вывода PWM, без повторной настройки. 4. По умолчанию при включении все расширенные IO находятся в режиме входа с подтяжкой (внутренний подтягивающий резистор 50K).</td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td><code>pwmf</code></td>
+<td>Частота вывода PWM (поддерживается только аппаратурой с расширенным IO)</td>
+<td><code>pwmf=1024</code> (установить частоту pwm равной 1024HZ)<br><code>n0.val=pwmf</code> (присвоить частоту PWM переменной <code>n0.val</code>)<br><code>cov pwmf,t0.txt</code> (преобразовать частоту PWM в <code>t0.txt</code>)<br><strong>Примечание:</strong> 1. Единица измерения частоты: HZ, диапазон от минимум 1 до максимум 65535HZ, по умолчанию при включении 1000HZ. 2. Все выходы PWM имеют единую частоту, отдельно её установить нельзя.</td>
+</tr>
+<tr>
+<td style="text-align: right;">27</td>
+<td><code>eqleqmeqh</code></td>
+<td><code>eql</code> — затухание низких частот (31HZ-125HZ)<br><code>eqm</code> — затухание средних частот (250HZ-2000HZ)<br><code>eqh</code> — затухание высоких частот (4000HZ-1600HZ)<br>(поддерживается только аппаратурой со звуком) Симулятор ПО верхнего уровня не поддерживает.</td>
+<td>Диапазон настройки 0-15: 0-6 — затухание, чем меньше число, тем больше затухание; 8-15 — подъём, чем больше число, тем больше подъём; 7 — баланс, без затухания, без подъёма.<br><strong>Примечание:</strong> на низком уровне система работает по настройкам <code>eq0-eq9</code>; если отдельно изменять <code>eql</code>, <code>eqm</code>, <code>eqh</code>, это эквивалентно отдельному изменению <code>eq0-eq2</code>, <code>eq3-eq6</code>, <code>eq7-eq9</code>; однако изменение <code>eq0-eq9</code> не влияет на значения <code>eql</code>, <code>eqm</code>, <code>eqh</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_68">Примеры команд</h3>
+<pre><code>n0.val=rtc5
+rtc0=2016
+cov rtc5,t0.txt,0
+
+pio4=1
+n0.val=pio2
+cov pio3,t0.txt,0
+
+pwm6=30
+pwm7=90
+
+pwmf=1024
+n0.val=pwmf
+cov pwmf,t0.txt
+</code></pre>
+<h2 id="2830">Переменные 28–30</h2>
+<table class="variables">
+<thead>
+<tr>
+<th style="text-align: right;">№</th>
+<th>Имя</th>
+<th>Значение</th>
+<th>Пример / примечание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">28</td>
+<td><code>eq0-eq9</code></td>
+<td>Независимое затухание на отдельных частотных точках (поддерживается только аппаратурой со звуком). Симулятор ПО верхнего уровня не поддерживает.<br><code>eq0@31HZ</code> <code>eq1@62HZ</code><br><code>eq2@125HZ</code> <code>eq3@250HZ</code><br><code>eq4@500HZ</code><br><code>eq5@1000HZ</code> <code>eq6@2000HZ</code><br><code>eq7@4000HZ</code><br><code>eq8@8000HZ</code> <code>eq9@16000HZ</code></td>
+<td>Диапазон настройки 0-15: 0-6 — затухание, чем меньше число, тем больше затухание; 8-15 — подъём, чем больше число, тем больше подъём; 7 — баланс, без затухания, без подъёма.<br><strong>Примечание:</strong> на низком уровне система работает по настройкам <code>eq0-eq9</code>; если отдельно изменять <code>eql</code>, <code>eqm</code>, <code>eqh</code>, это эквивалентно отдельному изменению <code>eq0-eq2</code>, <code>eq3-eq6</code>, <code>eq7-eq9</code>; однако изменение <code>eq0-eq9</code> не влияет на значения <code>eql</code>, <code>eqm</code>, <code>eqh</code>.</td>
+</tr>
+<tr>
+<td style="text-align: right;">29</td>
+<td><code>volume</code></td>
+<td>Системная громкость (минимум 0, максимум 100) (поддерживается только аппаратурой со звуком)</td>
+<td><code>volume=60</code> (установить громкость 60)<br><strong>Примечание:</strong> диапазон настройки громкости 0-100; каждое заданное значение автоматически сохраняется и остаётся действительным после отключения питания и повторного включения.</td>
+</tr>
+<tr>
+<td style="text-align: right;">30</td>
+<td><code>audio0audio1</code></td>
+<td>Управление аудиоканалами: 0 — остановка; 1 — воспроизведение; 2 — пауза (поддерживается только аппаратурой со звуком)</td>
+<td><code>audio0=2</code> (поставить на паузу воспроизведение аудио в канале 0)<br><code>audio0=0</code> (остановить воспроизведение аудио в канале 0)<br><code>audio1=1</code> (продолжить воспроизведение аудио в канале 1)<br><strong>Примечание:</strong> 1. Команда <code>play</code> используется для настройки и запуска воспроизведения аудио; системные переменные <code>audio0</code>, <code>audio1</code> используются для управления состоянием канала. 2. Только когда канал находится в состоянии паузы, его можно настроить на продолжение воспроизведения. Если канал находится в состоянии остановки, настроить его на продолжение воспроизведения нельзя; нужно использовать команду <code>play</code>, чтобы настроить и запустить воспроизведение. 3. Функция воспроизведения аудио является глобальной и не принадлежит какой-либо странице, поэтому после запуска воспроизведения командой <code>play</code> аудио продолжит воспроизводиться даже при переходе на другую страницу. Если требуется остановить воспроизведение после ухода со страницы, можно в событии ухода страницы использовать системные переменные <code>audio0</code>/<code>audio1</code> для отключения или приостановки воспроизведения указанного канала.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_69">Примеры команд</h3>
+<pre><code>eq0@31HZ
+eq1@62HZ
+eq2@125HZ
+eq3@250HZ
+eq4@500HZ
+eq5@1000HZ
+eq6@2000HZ
+eq7@4000HZ
+eq8@8000HZ
+eq9@16000HZ
+
+volume=60
+audio0=2
+audio0=0
+audio1=1
+</code></pre>
+<h1 id="hmi_4">Таблица цветовых кодов последовательного HMI</h1>
+<p><strong>Примечание:</strong> все обозначения записываются прописными буквами.</p>
+<table class="colors">
+<thead>
+<tr>
+<th>Обозначение</th>
+<th style="text-align: right;">Десятичное число</th>
+<th>Обозначаемый цвет</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RED</td>
+<td style="text-align: right;">63488</td>
+<td>красный</td>
+</tr>
+<tr>
+<td>BLUE</td>
+<td style="text-align: right;">31</td>
+<td>синий</td>
+</tr>
+<tr>
+<td>GRAY</td>
+<td style="text-align: right;">33840</td>
+<td>серый</td>
+</tr>
+<tr>
+<td>BLACK</td>
+<td style="text-align: right;">0</td>
+<td>чёрный</td>
+</tr>
+<tr>
+<td>WHITE</td>
+<td style="text-align: right;">65535</td>
+<td>белый</td>
+</tr>
+<tr>
+<td>GREEN</td>
+<td style="text-align: right;">2016</td>
+<td>зелёный</td>
+</tr>
+<tr>
+<td>BROWN</td>
+<td style="text-align: right;">48192</td>
+<td>оранжевый</td>
+</tr>
+<tr>
+<td>YELLOW</td>
+<td style="text-align: right;">65504</td>
+<td>жёлтый</td>
+</tr>
+</tbody>
+</table>
+<h1 id="hmi_5">Формат данных, возвращаемых устройством последовательного HMI</h1>
+<h2 id="1_1">Таблица 1. Формат уведомления об успешном или неуспешном выполнении команды последовательного порта</h2>
+<ol>
+<li>
+<p>Данные об успешном или неуспешном выполнении команды возвращаются только тогда, когда системная переменная <code>bkcmd</code> не равна 0. После каждого включения питания значение <code>bkcmd</code> по умолчанию равно 2, т.е. возвращаются только результаты ошибок выполнения команды.</p>
+</li>
+<li>
+<p>Код, записанный в файл ресурсов ПО верхнего уровня при редактировании, не зависит от <code>bkcmd</code>: при ошибке выполнения обязательно возвращаются данные об ошибке, при успехе данные не возвращаются.</p>
+</li>
+<li>
+<p>Терминатор возвращаемых устройством данных — три байта <code>0XFF 0XFF 0XFF</code>.</p>
+</li>
+</ol>
+<table class="returns">
+<thead>
+<tr>
+<th>Первый байт возвращаемых данных</th>
+<th>Значение</th>
+<th>Формат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0X00</code></td>
+<td>Недопустимая команда</td>
+<td><code>0X00+ терминатор</code> (возвращается при получении от пользователя недопустимой команды)</td>
+</tr>
+<tr>
+<td><code>0X01</code></td>
+<td>Команда успешно выполнена</td>
+<td><code>0X01+ терминатор</code> (возвращается, когда присланная пользователем команда успешно выполнена до конца)</td>
+</tr>
+<tr>
+<td><code>0X02</code></td>
+<td>Недопустимый ID элемента управления</td>
+<td><code>0X02+ терминатор</code> (возвращается, когда присланная пользователем команда содержит недопустимый ID элемента управления или недопустимое имя элемента управления)</td>
+</tr>
+<tr>
+<td><code>0X03</code></td>
+<td>Недопустимый ID страницы</td>
+<td><code>0X03+ терминатор</code> (возвращается, когда присланная пользователем команда содержит недопустимый ID страницы или недопустимое имя страницы)</td>
+</tr>
+<tr>
+<td><code>0X04</code></td>
+<td>Недопустимый ID изображения</td>
+<td><code>0X04+ терминатор</code> (возвращается, когда присланная пользователем команда содержит недопустимый ID изображения)</td>
+</tr>
+<tr>
+<td><code>0X05</code></td>
+<td>Недопустимый ID библиотеки шрифтов</td>
+<td><code>0X05+ терминатор</code> (возвращается, когда присланная пользователем команда содержит недопустимый ID библиотеки шрифтов)</td>
+</tr>
+<tr>
+<td><code>0x06</code></td>
+<td>Ошибка файловой операции</td>
+<td><code>0X06+ терминатор</code> (возвращается при неудачной операции с файлом)</td>
+</tr>
+<tr>
+<td><code>0x09</code></td>
+<td>Ошибка проверки CRC</td>
+<td><code>0X09+ терминатор</code> (возвращается, когда команда с проверкой не проходит проверку; описание проверки команды)</td>
+</tr>
+<tr>
+<td><code>0X11</code></td>
+<td>Недопустимая настройка скорости передачи</td>
+<td><code>0X11+ терминатор</code> (в присланной пользователем команде настройки скорости передачи содержится недопустимый параметр скорости передачи). Поддерживаемые устройством скорости передачи: 2400 4800 9600 19200 38400 57600 115200.</td>
+</tr>
+<tr>
+<td><code>0X12</code></td>
+<td>Недопустимый ID или номер канала элемента управления «кривая»</td>
+<td><code>0X12+ терминатор</code> (возвращается, когда пользователь командой <code>add</code> добавляет данные в элемент управления «кривая» и ID этого элемента управления или номер канала недопустим)</td>
+</tr>
+<tr>
+<td><code>0X1A</code></td>
+<td>Недопустимое имя переменной</td>
+<td><code>0X1A+ терминатор</code>. Возвращается, когда полученное последовательным портом имя переменной является недопустимым. Примечание: свойства элемента управления также называются переменными; например, при установке свойства элемента управления, если введено имя свойства, которого у него нет, также будут возвращены эти данные.</td>
+</tr>
+<tr>
+<td><code>0X1B</code></td>
+<td>Недопустимая операция с переменной</td>
+<td><code>0X1B+ терминатор</code>. Например, при присваивании свойству <code>txt</code> текстового элемента <code>t0</code> следует писать <code>t0.txt="abc"</code>; если написать <code>t0.txt=abc</code>, возникнет ошибка. Также, например, свойство <code>val</code> индикатора выполнения <code>j0</code> должно быть числовым, поэтому следует писать <code>j0.val=50</code>; если написать <code>j0.val="50"</code> или <code>j0.val=abc</code>, также возникнет ошибка.</td>
+</tr>
+<tr>
+<td><code>0X1C</code></td>
+<td>Не удалось выполнить присваивание</td>
+<td><code>0X1C+ терминатор</code> (возвращается при неудачном присваивании значения свойству)</td>
+</tr>
+<tr>
+<td><code>0X1D</code></td>
+<td>Ошибка операции с EEPROM</td>
+<td><code>0X1D+ терминатор</code> (возвращается при неудачной операции с EEPROM)</td>
+</tr>
+<tr>
+<td><code>0X1E</code></td>
+<td>Недопустимое количество параметров</td>
+<td><code>0X1E+ терминатор</code> (возвращается, когда в введённой пользователем команде неверное количество параметров)</td>
+</tr>
+<tr>
+<td><code>0X1F</code></td>
+<td>Ошибка операции с IO</td>
+<td><code>0X1F+ терминатор</code> (возвращается при неудачной операции с IO)</td>
+</tr>
+<tr>
+<td><code>0X20</code></td>
+<td>Неправильное использование escape-символа</td>
+<td><code>0X20+ терминатор</code> (возвращается при неправильном использовании escape-символа)</td>
+</tr>
+<tr>
+<td><code>0X23</code></td>
+<td>Слишком длинное имя переменной</td>
+<td><code>0X23+ терминатор</code>. Максимальная длина имени переменной — 29 символов; при превышении возвращаются эти данные.</td>
+</tr>
+<tr>
+<td><code>0X24</code></td>
+<td>Переполнение буфера последовательного порта</td>
+<td><code>0X24+ терминатор</code> (возвращается после заполнения буфера последовательного порта; после переполнения буфера, когда команды в очереди буфера будут выполнены, в буфере освободится место для продолжения приёма команд, а до этого данные, полученные последовательным портом, будут отбрасываться)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_70">Примеры</h3>
+<pre><code>t0.txt="abc"
+j0.val=50
+</code></pre>
+<p>Некорректные варианты:</p>
+<pre><code>t0.txt=abc
+j0.val="50"
+j0.val=abc
+</code></pre>
+<h2 id="2_1">Таблица 2. Другие форматы возвращаемых данных</h2>
+<ol>
+<li>
+<p>Терминатор возвращаемых устройством данных — три байта <code>0XFF 0XFF 0XFF</code>.</p>
+</li>
+<li>
+<p>Возврат перечисленных ниже данных не зависит от <code>bkcmd</code>.</p>
+</li>
+</ol>
+<table class="returns">
+<thead>
+<tr>
+<th>Первый байт возвращаемых данных</th>
+<th>Значение</th>
+<th>Формат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0X65</code></td>
+<td>Возврат события сенсорной горячей области</td>
+<td><code>0X65+ ID страницы+ ID кнопки+ событие касания+ терминатор</code> (возвращаются, когда созданный пользователем элемент управления нажат или отпущен, при условии, что у элемента управления установлен флажок «Отправлять код клавиши».) (Определение события касания: событие нажатия <code>0x01</code>, событие отпускания <code>0X00</code>.) Пример: <code>0X65 0X00 0X02 0X01 0XFF 0XFF 0XFF</code>. Значение: страница 0, кнопка 2, нажата.</td>
+</tr>
+<tr>
+<td><code>0X66</code></td>
+<td>Возврат ID текущей страницы</td>
+<td><code>0X66+ ID страницы+ терминатор</code> (возвращаются, когда устройство получает команду <code>sendme</code>). Пример: <code>0X66 0X02 0XFF 0XFF 0XFF</code>. Значение: ID текущей страницы равен 2.</td>
+</tr>
+<tr>
+<td><code>0X67</code></td>
+<td>Возврат данных координат касания</td>
+<td><code>0X67+ старший байт координаты X+ младший байт координаты X+ старший байт координаты Y+ младший байт координаты Y+ состояние события касания+ терминатор</code> (возвращаются при событии касания после того, как системная переменная <code>sendxy</code> установлена в 1). (Определение события касания: событие нажатия <code>0x01</code>, событие отпускания <code>0X00</code>.) Пример: <code>0X67 0X00 0X7A 0X00 0X1E 0X01 0XFF 0XFF 0XFF</code>. Значение: координаты (122,30), событие: нажатие.</td>
+</tr>
+<tr>
+<td><code>0X68</code></td>
+<td>Событие касания в режиме сна</td>
+<td><code>0X68++ старший байт координаты X+ младший байт координаты X+ старший байт координаты Y+ младший байт координаты Y+ состояние события касания+ терминатор</code> (возвращаются при событии касания после того, как устройство вошло в режим сна). (Определение события касания: событие нажатия <code>0x01</code>, событие отпускания <code>0X00</code>.) Пример: <code>0X68 0X00 0X7A 0X00 0X1E 0X01 0XFF 0XFF 0XFF</code>. Значение: координаты (122,30), событие: нажатие.</td>
+</tr>
+<tr>
+<td><code>0X70</code></td>
+<td>Возврат данных строковой переменной</td>
+<td><code>0X70+ содержимое переменной в ASCII-коде+ терминатор</code>. Если полученная командой <code>get</code> переменная имеет строковый тип, возвращаются эти данные. Пример: <code>0X70 0X61 0X62 0X63 0XFF 0XFF 0XFF</code>. Значение: возвращены строковые данные <code>"abc"</code>.</td>
+</tr>
+<tr>
+<td><code>0X71</code></td>
+<td>Возврат данных числовой переменной</td>
+<td><code>0X71+ двоичные данные переменной (4 байта, little-endian, младший байт впереди)+ терминатор</code>. Если полученная командой <code>get</code> переменная является числовой, возвращаются эти данные. Пример: <code>0X71 0X66 0X00 0X00 0X00 0XFF 0XFF 0XFF</code>. Значение: возвращено числовое значение 102.</td>
+</tr>
+<tr>
+<td><code>0X86</code></td>
+<td>Автоматический переход устройства в режим сна</td>
+<td><code>0x86+ терминатор</code>. Эти данные возвращаются только тогда, когда устройство автоматически переходит в режим сна; если сон был вызван выполнением команды последовательного порта <code>sleep=1</code>, эти данные не возвращаются.</td>
+</tr>
+<tr>
+<td><code>0X87</code></td>
+<td>Автоматическое пробуждение устройства</td>
+<td><code>0x87+ терминатор</code>. Эти данные возвращаются только при автоматическом пробуждении устройства; если пробуждение было вызвано выполнением команды последовательного порта <code>sleep=0</code>, эти данные не возвращаются.</td>
+</tr>
+<tr>
+<td><code>0X88</code></td>
+<td>Успешный запуск системы</td>
+<td><code>0x88+ терминатор</code>. Отправляются после успешной инициализации устройства при включении питания.</td>
+</tr>
+<tr>
+<td><code>0X89</code></td>
+<td>Начало обновления с SD-карты</td>
+<td><code>0x89+ терминатор</code>. После обнаружения SD-карты при включении питания устройство отправляет эти данные, а затем переходит в интерфейс обновления.</td>
+</tr>
+<tr>
+<td><code>0XFD</code></td>
+<td>Завершение прозрачной передачи данных</td>
+<td><code>0xFD+ терминатор</code>. Отправляются после завершения прозрачной передачи данных и обработки данных.</td>
+</tr>
+<tr>
+<td><code>0XFE</code></td>
+<td>Готовность к прозрачной передаче данных</td>
+<td>После получения устройством команды прозрачной передачи данных начинается инициализация прозрачной передачи данных; после завершения инициализации устройство отправляет эти данные, означающие, что оно уже перешло в режим прозрачной передачи данных и можно начинать прозрачную передачу данных.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_71">Примеры</h3>
+<pre><code>0X65 0X00 0X02 0X01 0XFF 0XFF 0XFF
+0X66 0X02 0XFF 0XFF 0XFF
+0X67 0X00 0X7A 0X00 0X1E 0X01 0XFF 0XFF 0XFF
+0X68 0X00 0X7A 0X00 0X1E 0X01 0XFF 0XFF 0XFF
+0X70 0X61 0X62 0X63 0XFF 0XFF 0XFF
+0X71 0X66 0X00 0X00 0X00 0XFF 0XFF 0XFF
+</code></pre>
+<h1 id="_72">Инструкция по использованию групп имён</h1>
+<p>В большинстве случаев мы работаем со свойствами элементов управления следующим образом (это также рекомендуемый нами способ работы с элементами управления):</p>
+<pre><code>t0.txt="123"     // присвоить свойству txt элемента t0 значение "123"
+n0.val=15        // присвоить свойству val элемента n0 значение 15
+z0.val=185       // присвоить свойству val элемента z0 значение 185
+</code></pre>
+<p>Если имя элемента управления неизвестно, а известен только его ID, как с ним работать? Для этого нужна группа имён.</p>
+<h2 id="_73">Группа имён элемента управления</h2>
+<p>▶ <strong>Формат группы имён элемента управления:</strong></p>
+<pre><code>b[&lt;ID элемента&gt;].&lt;свойство&gt;
+</code></pre>
+<p><strong>Пример:</strong></p>
+<pre><code>b[5].txt="123"        // присвоить свойству txt элемента управления с ID 5 текущей страницы значение "123"
+b[n0.val].txt="123"   // присвоить свойству txt элемента управления с ID n0.val текущей страницы значение "123"
+</code></pre>
+<p>Примечание: необходимо убедиться, что у этого элемента управления на текущей странице есть свойство txt, иначе присваивание завершится неудачей.</p>
+<h2 id="_74">Группа имён страницы</h2>
+<p>▶ <strong>Формат группы имён страницы:</strong></p>
+<pre><code>p[&lt;ID страницы&gt;].b[&lt;ID элемента&gt;].&lt;свойство&gt;
+</code></pre>
+<p>В угловых скобках указаны подстановочные значения; имя свойства записывается латиницей, например <code>txt</code> или <code>val</code>.</p>
+<p><strong>Пример:</strong></p>
+<pre><code>p[2].b[4].txt="456"             // присвоить свойству txt элемента управления с ID 4 на странице с ID 2 значение "456"
+p[n0.val].b[n1.val].txt="456"   // присвоить свойству txt элемента управления с ID n1.val на странице с ID n0.val значение "456"
+</code></pre>
+<p>Примечание: необходимо убедиться, что у этого элемента управления на данной странице есть свойство txt, иначе присваивание завершится неудачей.</p>
+<h2 id="for">Пакетное изменение свойств элементов управления с помощью оператора for</h2>
+<p>▶ Пакетное изменение свойств элементов управления совместно с оператором for (загрузка последовательных значений, начиная с адреса 100 в eeprom, в числовые элементы управления n0 ~ n9 (ID: 5~14)):</p>
+<pre><code>sys1=100                        // установить позицию чтения eeprom
+for(sys0=5;sys0&lt;=14;sys0++)     // цикл for считывает данные из eeprom и присваивает их числовым элементам управления
+{
+  repo b[sys0].val,sys1         // прочитать данные eeprom из указанной позиции
+  sys1+=4                       // увеличить адрес чтения eeprom на 4, поскольку один числовой тип занимает 4 байта памяти
+}
+</code></pre>
+<p>Примечание: необходимо убедиться, что все элементы управления с ID от 5 до 14 имеют свойство val, иначе присваивание завершится неудачей.</p>
+<ul>
+<li>Все ID элементов управления автоматически распределяются программным обеспечением и не могут задаваться вручную. Когда пользователь редактирует интерфейс UI, программное обеспечение последовательно присваивает ID элементам управления, размещаемым по порядку.</li>
+<li>Использование функций «На передний план» и «На задний план» на панели быстрого доступа приводит к изменению ID элементов управления, поскольку порядок наложения слоёв связан с ID элементов управления. Наименьший ID находится на самом нижнем уровне (поэтому ID страницы равен 0), наибольший ID — на самом верхнем уровне. Каждый элемент управления имеет собственный слой, и порядок наложения всех слоёв различается по ID.</li>
+</ul>
+<h1 id="hmi_6">Подробное описание расширенных применений HMI и специальных команд</h1>
+<p>В этом документе в основном описаны некоторые расширенные применения для реализации отдельных специальных функций. В большинстве проектов эти функции не нужны; если в вашем проекте они вам не нужны, можете не обращать внимания на этот документ.</p>
+<p><strong>Указатель разделов</strong></p>
+<ol>
+<li>Режим разбора данных последовательного порта: подробное описание применения активного режима разбора</li>
+<li>Подробное описание протокола загрузки HMI</li>
+<li>Добавление CRC-проверки к командам последовательного порта</li>
+<li>Использование данных CRC-проверки в программе</li>
+<li>Передача изображений через последовательный порт в память или на SD-карту во время работы</li>
+</ol>
+<h1 id="i">I. Режим разбора данных последовательного порта: подробное описание применения активного режима разбора</h1>
+<p>В этом разделе рассматриваются следующие пункты:</p>
+<ol>
+<li>Системная переменная режима разбора данных последовательного порта: recmod</li>
+<li>Системная переменная размера данных в буфере последовательного порта: usize</li>
+<li>Группа данных буфера последовательного порта: u[index]</li>
+<li>Команда копирования данных из буфера последовательного порта: ucopy</li>
+<li>Пароль выхода из режима разбора данных последовательного порта</li>
+</ol>
+<h2 id="1-recmod-0-1">1. Системная переменная режима разбора данных последовательного порта recmod (0 — пассивный режим разбора, 1 — активный режим разбора)</h2>
+<p>При включении экрана значение recmod равно 0, то есть действует пассивный режим разбора. В этом режиме внешнее устройство отправляет экрану команды последовательного порта в формате стандартного набора команд для выполнения. Если установить recmod в 1 (для этого достаточно записать recmod=1 в событие инициализации страницы, используемой по умолчанию при включении), экран переходит в активный режим разбора, после чего все команды последовательного порта выполняться не будут (обратите внимание: речь о том, что команды последовательного порта выполняться не будут; команды прошивки, записанные в события при редактировании интерфейса в верхнем ПО, на это не влияют и по-прежнему выполняются нормально). Все данные последовательного порта сохраняются в буфере последовательного порта и ожидают вашего активного чтения. После каждого чтения данных используйте команду udelete для удаления из буфера числа уже прочитанных байтов, иначе после переполнения буфера новые данные принимать будет невозможно.</p>
+<p><strong>Примечание:</strong> если настроить на экране активный режим разбора, а затем подключиться к экрану с помощью эмулятора верхнего ПО, экран принудительно выйдет из активного режима разбора. В этом случае потребуется снова подать питание на экран, после чего можно будет нормально отлаживать экран через подключение к эмулятору.</p>
+<p>При включении экран по умолчанию находится в пассивном режиме разбора; все команды последовательного порта должны передаваться экрану в формате набора команд. Если вам нужен собственный протокол, то есть вы отправляете экрану данные последовательного порта не в формате набора команд, а в собственном формате, необходимо настроить экран на активный режим разбора. Чтобы использовать эту функцию, обязательно убедитесь, что вы обладаете знаниями по следующим двум базовым пунктам:</p>
+<ol>
+<li>Понимаете, что такое HEX, что такое String, что такое ASCII, каковы их взаимосвязи и как выполняется преобразование.</li>
+<li>Понимаете, чем отличаются однобайтовые, двухбайтовые и четырёхбайтовые значения, как именно они хранятся в памяти, понимаете, что такое режим little-endian и режим big-endian. Понимаете, что означает «младший байт впереди».</li>
+</ol>
+<p>Если вы достаточно хорошо понимаете оба этих пункта, читайте дальше; в противном случае настоятельно рекомендуется не читать дальше, поскольку большинству проектов эта функция не нужна: достаточно использовать пассивный режим разбора по умолчанию, и нет необходимости настраивать активный режим разбора, описанный ниже.</p>
+<h2 id="2-usize">2. Системная переменная размера данных в буфере последовательного порта usize (только для чтения, установить нельзя)</h2>
+<p>Прочитав эту переменную, можно узнать, сколько данных в данный момент уже накоплено в буфере последовательного порта.</p>
+<h2 id="3_1">3. Группа данных буфера последовательного порта</h2>
+<p>Группа данных буфера последовательного порта записывается как u[index] (index — порядковый номер).</p>
+<p><strong>Пример 1:</strong> получить из буфера, начиная с позиции 0, однобайтовое значение и присвоить его числовому элементу управления n0:</p>
+<pre><code>n0.val=u[0]
+</code></pre>
+<p><strong>Пример 2:</strong> получить из буфера, начиная с позиции 0, двухбайтовое значение (режим little-endian, младший байт впереди) и присвоить его числовому элементу управления n0:</p>
+<pre><code>n0.val=u[1]
+n0.val&lt;&lt;=8
+n0.val+=u[0]
+</code></pre>
+<p><strong>Пример 3:</strong> получить из буфера, начиная с позиции 0, четырёхбайтовое значение (режим little-endian, младший байт впереди) и присвоить его числовому элементу управления n0:</p>
+<pre><code>n0.val=u[3]
+n0.val&lt;&lt;=8
+n0.val+=u[2]
+n0.val&lt;&lt;=8
+n0.val+=u[1]
+n0.val&lt;&lt;=8
+n0.val+=u[0]
+</code></pre>
+<p>Разве присвоить содержимое буфера четырёхбайтовой целочисленной переменной можно только четырьмя однобайтовыми присваиваниями и затем тремя сдвигами? Разумеется, нет! Есть, конечно, и более удобный способ — читайте далее!</p>
+<h2 id="4-ucopy">4. Команда копирования данных из буфера последовательного порта ucopy</h2>
+<p>Эта команда позволяет непрерывно копировать заданное количество данных из указанной позиции буфера последовательного порта в целевую переменную (целевая переменная может быть строковой или числовой).</p>
+<p>Формат:</p>
+<pre><code>ucopy,att, srcstar, lenth, decstar
+</code></pre>
+<p>Описание: копирует данные из буфера последовательного порта в переменную (действует в режиме recmod=1).</p>
+<ul>
+<li>att: имя целевой переменной</li>
+<li>srcstar: начальная позиция данных в буфере последовательного порта</li>
+<li>lenth: длина копирования</li>
+<li>decstar: начальная позиция данных в целевой переменной</li>
+</ul>
+<p><strong>Пример 1:</strong> получить из буфера, начиная с позиции 0, четырёхбайтовое значение (режим little-endian, младший байт впереди) и присвоить его числовому элементу управления n0:</p>
+<pre><code>ucopy n0.val,0,4,0
+udelete 4      // удалить из буфера первые 4 байта; если далее есть другие данные, они автоматически сдвинутся вперёд
+</code></pre>
+<p>Полезное напоминание: для каждой числовой переменной система выделяет 4 байта памяти. Если вы используете ucopy для получения из буфера значения размером менее 4 байт, обязательно обратите внимание на обработку оставшихся байтов, чтобы избежать некорректных данных. Способ действий см. в следующем примере:</p>
+<p><strong>Пример 2:</strong> получить из буфера, начиная с позиции 0, двухбайтовое значение (режим little-endian, младший байт впереди) и присвоить его младшим 16 битам n0.val:</p>
+<pre><code>n0.val=0
+ucopy n0.val,0,2,0     // если нужно присвоить старшим 16 битам, запишите ucopy n0.val,0,2,2
+udelete 2      // удалить из буфера первые 2 байта; если далее есть другие данные, они автоматически сдвинутся вперёд
+</code></pre>
+<p>Пояснение: сначала присвойте n0.val значение 0, чтобы все 4 байта n0.val были обнулены, а затем скопируйте из буфера 2 байта. В противном случае из-за копирования только 2 байт оставшиеся 2 байта прежних данных n0.val сохранятся, и итоговое значение n0.val будет не тем, которое вам нужно.</p>
+<p><strong>Пример 3:</strong> получить из буфера, начиная с позиции 0, строку из 10 байт и присвоить её текстовому элементу управления t0:</p>
+<pre><code>if(usize&gt;=10)             // убедиться, что в буфере достаточно данных — не менее 10
+{
+ucopy t0.txt,0,10,0
+udelete 10                // удалить из буфера первые 10 байт; если далее есть другие данные, они автоматически сдвинутся вперёд
+}
+</code></pre>
+<p>Важное указание: команда code_c очищает данные буфера, что может привести к преждевременному удалению ещё не прочитанных данных, поэтому в активном режиме разбора рекомендуется использовать команду udelete для удаления уже прочитанного содержимого, а не команду code_c.</p>
+<p>Все операторы и команды, использованные в приведённых выше примерах, — это команды прошивки, записанные в события в интерфейсе редактирования верхнего ПО. Как только последовательный порт сконфигурирован для активного режима разбора, команды последовательного порта больше не могут выполняться; поэтому для чтения данных последовательного порта необходимо использовать операции команд прошивки, а не управлять через команды последовательного порта (иначе возникло бы противоречие).</p>
+<h2 id="5">5. Пароль выхода из режима разбора данных последовательного порта</h2>
+<p>Обычный способ выхода из активного режима разбора — записать в событие команду прошивки recmod=0. Если же нужно выйти с помощью данных последовательного порта, отправка recmod=0 по последовательному порту точно не поможет; выйти из активного режима разбора можно, отправив последовательность пароля выхода. Пароль выхода представляет собой строку из 24 байт + 3-байтовый терминатор.</p>
+<p>24-байтовая строка:</p>
+<pre><code>DRAKJHSUYDGBNCJHGJKSHBDN
+</code></pre>
+<p>(символьные данные, обязательно заглавными буквами)</p>
+<p>3-байтовый терминатор (данные Hex):</p>
+<pre><code>0xff 0xff 0xff
+</code></pre>
+<p>Всего 27 байт.</p>
+<h1 id="ii-hmi">II. Подробное описание протокола загрузки HMI</h1>
+<p>Описываемый в этой статье протокол загрузки HMI предназначен только для пользователей, которые хотят самостоятельно создать программу загрузки или управлять загрузкой файлов ресурсов HMI с помощью микроконтроллера. Он относится к области расширенных применений, а не к области проектирования интерфейса HMI, поэтому для работы с ним требуется определённая подготовка. Компания Shenzhen Taojingchi Electronics Co., Ltd. лишь публикует описание этого протокола и не предоставляет никакой технической поддержки, связанной с протоколом загрузки. Если вы не знакомы с работой с последовательным портом, рекомендуем пропустить это описание и просто использовать программу USART HMI для загрузки; знать этот протокол не требуется.</p>
+<p>Полезное напоминание: официально предоставляется специальный инструмент загрузки, разработанный в соответствии с этим протоколом (TFTFileDownload), его исходный код открыт; приглашаем скачать и использовать: нажмите здесь, чтобы скачать.</p>
+<h2 id="1_2">Шаг загрузки 1: операция подключения</h2>
+<p><strong>Метод поиска:</strong> данный шаг в основном используется для поиска последовательного порта, к которому подключено устройство HMI, и текущей скорости передачи устройства. Если эти два условия известны, этот шаг можно не выполнять: сразу задайте в своей программе номер последовательного порта и текущую используемую устройством скорость передачи, после чего переходите непосредственно к шагу 2 и начинайте загрузку.</p>
+<p><strong>Описание отправки команды подключения:</strong> поочерёдно отправляйте в каждый последовательный порт компьютера на различных скоростях передачи одну команду подключения:</p>
+<pre><code>connect + терминатор
+</code></pre>
+<p>После получения команды подключения устройство вернёт данные подключения. Если получены правильные данные подключения, это означает, что устройство успешно подключено; таким образом определяются номер последовательного порта и текущая используемая скорость передачи устройства.</p>
+<p>Поскольку команды отправляются в цикле, при получении экраном данных на правильной скорости в начале данных обязательно окажется часть некорректных данных, оставшихся от предыдущей неверной скорости; поэтому первая команда в этот момент обязательно будет воспринята как ошибочная. Поэтому при каждой отправке необходимо послать две команды: первая — 4-байтовая пустая HEX-команда, вторая — connect + терминатор:</p>
+<pre><code>00 ff ff ff
+connect + терминатор
+</code></pre>
+<p><strong>Пояснение к задержке:</strong> после каждой попытки отправки команды подключения необходимо подождать возврата данных не менее (единица измерения: мс): (1000000/скорость передачи при попытке)+30.</p>
+<p>Например, при попытке подключения на скорости 9600 минимальное время ожидания возврата данных составляет:</p>
+<pre><code>1000000/9600+30=134ms
+</code></pre>
+<p>Для остальных скоростей передачи — аналогично.</p>
+<p><strong>Расшифровка данных:</strong> на примере устройства TJC4024T032_011R устройство возвращает следующие 8 групп данных (группы данных разделены запятыми):</p>
+<pre><code>comok 1,101,TJC4024T032_011R,52,61488,D264B8204F0E1828,16777216
+</code></pre>
+<ul>
+<li>comok: ответ рукопожатия</li>
+<li>1: указывает на наличие сенсорного управления (0 — без сенсорного управления)</li>
+<li>101: внутренние зарезервированные данные устройства</li>
+<li>TJC4024T032_011R: модель устройства</li>
+<li>52: номер версии прошивки устройства</li>
+<li>61488: внутренний код главного управляющего чипа устройства</li>
+<li>D264B8204F0E1828: уникальный серийный номер устройства</li>
+<li>16777216: размер FLASH устройства (единица измерения: байт)</li>
+</ul>
+<h2 id="2_2">Шаг загрузки 2: начало загрузки</h2>
+<p>Теперь уже известны последовательный порт, к которому подключено устройство, и текущая скорость передачи устройства; можно отправлять команду загрузки.</p>
+<h3 id="1-whmi-wri-filesizebaudres0">Шаг 1: отправить команду whmi-wri filesize,baud,res0</h3>
+<pre><code>whmi-wri filesize,baud,res0
+</code></pre>
+<ul>
+<li>filesize: размер файла tft (единица измерения: байт)</li>
+<li>baud: скорость передачи, принудительно используемая для загрузки</li>
+<li>res0: зарезервированные данные; можно использовать любой ASCII-символ</li>
+</ul>
+<p>Например, если размер загружаемого файла tft составляет 10000 байт и для загрузки требуется скорость 115200, отправьте команду:</p>
+<pre><code>whmi-wri 10000,115200,0
+</code></pre>
+<p>После отправки этой команды необходимо изменить скорость передачи компьютера на принудительно заданную скорость, установленную только что (если текущая скорость передачи не совпадает с принудительной скоростью загрузки).</p>
+<p>После получения команды whmi-wri устройство примерно через 250 мс вернёт данные 0x05 (только один байт, без терминатора из трёх 0XFF; скорость передачи — только что установленная принудительная скорость загрузки). После получения этих данных можно начинать отправку двоичных данных файла tft.</p>
+<h3 id="2-tft">Шаг 2: передать двоичные данные файла tft</h3>
+<p>Данные отправляются пакетами по 4096 байт, в последнем пакете отправляется столько, сколько осталось. После отправки каждого пакета необходимо ждать ответного сигнала экрана; ответный сигнал также представляет собой один байт 0x05.</p>
+<h1 id="iii-crc-056">III. Добавление CRC-проверки к командам последовательного порта (поддерживается версиями верхнего ПО 0.56 и выше)</h1>
+<p>Обязательно помните: CRC команд поддерживается начиная с версии верхнего ПО 0.56; более ранние версии его не поддерживают.</p>
+<p>Для команд с проверкой и без неё никакая настройка не требуется — достаточно изменить саму команду; можно отправить одну команду с проверкой, а следующую — без неё. Отличия двух видов команд следующие:</p>
+<ol>
+<li>Изменение терминатора.</li>
+</ol>
+<p>Терминатор обычной команды — 0xff 0xff 0xff, терминатор команды с проверкой — 0xfe 0xfe 0xfe.</p>
+<ol start="2">
+<li>Алгоритм проверки CRC16.</li>
+</ol>
+<p>Для проверки CRC16 команды используется алгоритм CRC16 MODBUS; функция вычисления приведена ниже:</p>
+<p>Данные для проверки — все данные команды. Для команды с адресом вычисление начинается с адреса; для команды без адреса — с первого байта команды; терминатор в расчёт не включается.</p>
+<p>Обычно команды можно отправлять напрямую, без проверки. Если к передаче команд в вашем проекте предъявляются очень строгие требования и проверку необходимо включить, отправляйте команды в соответствии с приведённым ниже описанием:</p>
+<pre><code class="language-c">static U8 InvertUint8(U8 data)
+{
+   int i;
+   U8 newtemp8 = 0;
+   for (i = 0; i &lt; 8; i++)
+   {
+      if ( (data &amp; (1 &lt;&lt; i) ) != 0) newtemp8 |= (U8)(1 &lt;&lt; (7 - i));
+   }
+   return newtemp8;
+}
+static U16 InvertUint16(U16 data)
+{
+   int i;
+   U16 newtemp16 = 0;
+   for (i = 0; i &lt; 16; i++)
+   {
+       if ( (data &amp; (1 &lt;&lt; i) ) != 0) newtemp16 |= (U16)(1 &lt;&lt; (15 - i));
+    }
+    return newtemp16;
+}
+U16 CRC16_MODBUS(U8* data, int lenth)
+{
+   int i;
+   U16 wCRCin = 0xFFFF;
+   U16 wCPoly = 0x8005;
+   U16 wChar = 0;
+   while (lenth &gt; 0)
+   {
+      wChar = *data;
+      data++;
+      wChar = InvertUint8( (U8)wChar);
+      wCRCin ^= (U16)(wChar &lt;&lt; 8);
+      for (i = 0; i &lt; 8; i++)
+      {
+         if ((wCRCin &amp; 0x8000) != 0)
+         {
+            wCRCin = (U16)( (wCRCin &lt;&lt; 1) ^ wCPoly);
+         }else
+         {
+            wCRCin = (U16)(wCRCin &lt;&lt; 1);
+          }
+       }
+       lenth=lenth-1;
+    }
+    wCRCin = InvertUint16(wCRCin);
+    return (wCRCin);
+}
+</code></pre>
+<ol start="3">
+<li>Способ записи контрольного кода CRC16.</li>
+</ol>
+<p>После команды и перед терминатором добавляются 2 байта контрольного кода CRC16 (HEX) + 1 байт константы 0x01 (HEX); это эквивалентно вставке 3 байт между командой и терминатором. Контрольный код CRC хранится в режиме little-endian, младший байт впереди.</p>
+<p>Если экран, получив команду с проверкой, обнаружит, что проверка не прошла, он вернёт ошибку: 0x09 0xff 0xff 0xff.</p>
+<h1 id="4-crc-1601">4. Использование проверки CRC для данных в программе (поддерживается в версии программы для ПК 1.60.1 и выше)</h1>
+<h2 id="1-2">1. Отправка 2 групп константных данных</h2>
+<p>Следующий код реализует отправку экраном HMI внешнему устройству 2 групп константных данных с добавлением в конец результата проверки CRC16 Modbus:</p>
+<pre><code class="language-text">crcrest 1,0xffff               // Сброс CRC
+crcputs "hex date is:",0       // Проверка CRC строки: hex date is:
+crcputh 03 25                  // Проверка CRC шестнадцатеричных данных: 0x03,0x25
+prints "hex date is:",0        // Отправка строки через последовательный порт: hex date is:
+printh 03 25                   // Отправка шестнадцатеричных данных через последовательный порт: 0x03,0x25
+prints crcval,2                // Отправка результата проверки через последовательный порт
+</code></pre>
+<h2 id="2-2">2. Отправка 2 групп переменных данных</h2>
+<p>Следующий код реализует отправку экраном HMI внешнему устройству 2 групп переменных данных с добавлением в конец результата проверки CRC16 Modbus:</p>
+<pre><code class="language-text">crcrest 1,0xffff               // Сброс CRC
+crcputs t0.txt,0               // Проверка CRC строковой переменной t0.txt
+crcputs n0.val,0               // Проверка CRC числовой переменной n0.val
+prints t0.txt,0                // Отправка строковой переменной t0.txt через последовательный порт
+prints n0.val,4                // Отправка числовой переменной n0.val через последовательный порт
+prints crcval,2                // Отправка результата проверки через последовательный порт
+</code></pre>
+<h2 id="3-crc">3. Проверка CRC данных буфера последовательного порта в активном режиме разбора</h2>
+<p>Следующий код реализует проверку CRC данных буфера последовательного порта в активном режиме разбора и отображает в t0.txt, успешно ли пройдена проверка:</p>
+<pre><code class="language-text">if(usize&gt;=24)
+{
+  crcrest 1,0xffff          // Сброс CRC
+  crcputu 0,22              // Проверка первых 22 байта буфера последовательного порта
+  sys0=0                    // sys0 — 4-байтовое целое; результат CRC занимает только 2 байта, поэтому сначала обнулите лишние байты
+  ucopy sys0,22,2,0         // Присвоить sys0 результат CRC, принятый в буфер приёма
+  if(sys0==crcval)          // Проверка пройдена
+  {
+    t0.txt="Проверка пройдена"
+  }else
+  {
+    t0.txt="Проверка не пройдена"
+  }
+  udelete 24                // Удалить уже обработанные 24 байта
+}
+</code></pre>
+<h1 id="5-sd-056">5. Передача изображений через последовательный порт в память или на SD-карту во время работы (поддерживается в версии программы для ПК 0.56 и выше)</h1>
+<p>Если требуется передать файл изображения в память, сначала настройте в параметрах проекта размер пространства файловой системы памяти. По умолчанию он равен 0, то есть пространства для хранения файлов в памяти нет.</p>
+<p>Если файл изображения передаётся на SD-карту, убедитесь, что формат файловой системы SD-карты — FAT32; максимальная поддерживаемая ёмкость карты — 32G.</p>
+<p><strong>Полезный совет:</strong> официально доступен специализированный инструмент для прозрачной передачи файлов через последовательный порт SerialFileUp, разработанный в соответствии с этим протоколом, причём его исходный код открыт. Приглашаем скачать его и использовать: нажмите здесь, чтобы скачать.</p>
+<h2 id="1_3">1. Как использовать файлы изображений, хранящиеся в памяти</h2>
+<p>Используйте элемент управления «Внешнее изображение» и задайте свойству <code>path</code> путь к файлу, например <code>ram/0.jpg</code>.</p>
+<h2 id="2-sd-">2. Как использовать файлы изображений, хранящиеся на SD-карте</h2>
+<p>Используйте элемент управления «Внешнее изображение» и задайте свойству <code>path</code> путь к файлу, например <code>sd0/0.jpg</code>.</p>
+<h2 id="3_2">3. Какие типы файлов изображений поддерживаются</h2>
+<p>Формат jpg: при использовании изображения в формате jpg обязательно убедитесь, что кодировка изображения — baseline DCT, иначе изображение не отобразится. Если для ориентации экрана установлено 0 градусов, можно использовать исходное изображение jpg напрямую; если для ориентации экрана установлено 90 градусов, изображение нужно повернуть по часовой стрелке на 90 градусов, а затем передать экрану, иначе отображаемое изображение будет иметь неправильную ориентацию. Для других ориентаций — 180 градусов, 270 градусов и т. д. — действует аналогичное правило: на сколько градусов задана ориентация экрана, на столько градусов необходимо заранее повернуть изображение по часовой стрелке.</p>
+<p>Формат xi — специальный формат изображений HMI, поддерживающий прозрачный фон; рекомендуется использовать именно этот формат. Для получения изображения в формате xi можно воспользоваться инструментом преобразования изображений PictureBox в меню инструментов программы.</p>
+<p>В настоящее время поддерживаются только два вышеуказанных формата файлов изображений.</p>
+<h2 id="4">4. Протокол передачи через последовательный порт</h2>
+<p><strong>Шаг 1.</strong> Отправка команды передачи файла через последовательный порт:</p>
+<pre><code class="language-text">twfile filepath,filesize
+</code></pre>
+<p><strong>Шаг 2.</strong> Передача данных файла пакетами в режиме прозрачной передачи.</p>
+<p>Заголовок пакета: <code>3a a1 bb 44 7f ff fe</code> + тип проверки (целочисленные данные размером 1 байт) + ID пакета (целочисленные данные размером 2 байта) + размер данных (целочисленные данные размером 2 байта), всего 12 байт.</p>
+<p>Данные: данные файла + данные контрольного кода CRC (режим little-endian, младший байт впереди). Если пакет не имеет проверки, контрольный код CRC отсутствует. Если используется CRC16, контрольный код имеет размер 2 байта; если используется CRC32 — 4 байта. Обязательно помните, что данные контрольного кода должны учитываться в параметре размера данных заголовка пакета.</p>
+<p>Алгоритм проверки CRC16 — MODBUS CRC16 (нажмите здесь, чтобы посмотреть код справочной функции); алгоритм проверки CRC32 — стандартный CRC32.</p>
+<p>После получения экраном HMI полного пакета данных, если обработка прошла успешно, он возвращает <code>0x05</code> (один байт, без завершающего символа); после этого можно перейти к отправке следующего пакета.</p>
+<table class="two-col">
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>filepath</code></td>
+<td>Путь для хранения файла, например <code>ram/a.jpg</code> или <code>sd0/a.jpg</code>.</td>
+</tr>
+<tr>
+<td><code>filesize</code></td>
+<td>Фактический размер файла.</td>
+</tr>
+</tbody>
+</table>
+<p>Если требуется передать файл в память с именем a.jpg и размером 3282, команда:</p>
+<pre><code class="language-text">twfile "ram/a.jpg",3282
+</code></pre>
+<p>Если требуется передать файл на SD-карту с именем a.jpg и размером 3282, команда:</p>
+<pre><code class="language-text">twfile "sd0/a.jpg",3282
+</code></pre>
+<p>Получив эту команду, экран HMI немедленно создаёт файл указанного размера по целевому пути. Если файл успешно создан, возвращается <code>0xfe</code> + завершающий символ — это означает, что экран перешёл в состояние прозрачной передачи и можно начинать пакетную передачу данных. Если создать файл не удалось, возвращается <code>0x06</code> + завершающий символ, и экран продолжает работать в состоянии приёма команд.</p>
+<p>После получения <code>0xfe</code> + завершающего символа можно начинать пакетную передачу данных. Один полный пакет данных состоит из 2 частей: заголовок пакета + данные.</p>
+<table class="two-col">
+<thead>
+<tr>
+<th>Поле</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Тип проверки</td>
+<td><code>0x00</code> — без проверки; <code>0x01</code> — CRC16 (алгоритм проверки CRC16 MODBUS; в разделе о проверке команд приведена справочная функция вычисления); <code>0x0A</code> — стандартный CRC32.</td>
+</tr>
+<tr>
+<td>ID пакета</td>
+<td>В начале прозрачной передачи файла ID первого пакета равен 0; после каждого успешно переданного пакета ID увеличивается на 1.</td>
+</tr>
+<tr>
+<td>Размер данных</td>
+<td>Пользователь может задать его произвольно; минимум 1 байт, максимум 4096 байт (этот размер данных не включает 12-байтовый заголовок пакета, но включает контрольный код CRC).</td>
+</tr>
+</tbody>
+</table>
+<p>Если ID пакета не увеличивается по правилу или в данных пакета допущена ошибка, экран HMI вернёт ошибку неудачной обработки текущего пакета: <code>0x04</code> (один байт, без завершающего символа).</p>
+<p>После завершения отправки всех пакетов экран HMI вернёт <code>0xfd</code> + завершающий символ и автоматически выйдет из режима прозрачной передачи в режим команд.</p>
+<p>Если текущий пакет не удалось передать в режиме прозрачной передачи (в течение более 500 мс не получен ответ экрана или от экрана получено сообщение об ошибке проверки текущего пакета), отправьте данные текущего пакета повторно. При повторной отправке данных текущего пакета ID пакета увеличивать на 1 не нужно.</p>
+<p>Если вы передумали, отправив пакет наполовину, достаточно сделать паузу более 20 мс и заново отправить данные текущего пакета.</p>
+<p>Если во время прозрачной передачи файла требуется остановить её, отправьте пакет данных с ID пакета 65535, без проверки и с размером данных 0, а именно:</p>
+<pre><code class="language-text">3a a1 bb 44 7f ff fe 00 ff ff 00 00
+</code></pre>
+<p>Получив такой пакет, экран HMI немедленно принудительно завершит прозрачную передачу и вернёт данные о её окончании: <code>0xfd</code> + завершающий символ.</p>
+<p>Если данные файла содержат пакет завершения, беспокоиться не нужно: перед этим фрагментом данных не будет выдержана пауза более 20 мс, поэтому экран HMI воспримет эти данные только как данные и не обработает их как пакет завершения.</p>
+<h1 id="hmi_7">Протокол связи устройства с экраном HMI</h1>
+<h2 id="_75">Указатель разделов</h2>
+<ul>
+<li>I. Пассивный режим разбора данных последовательного порта</li>
+<li>II. Активный режим разбора данных последовательного порта</li>
+<li>III. Отправка данных экраном HMI через последовательный порт</li>
+</ul>
+<h2 id="i_1">I. Пассивный режим разбора данных последовательного порта</h2>
+<p>По умолчанию полный формат данных, которые экран HMI принимает от устройства, представляет собой строковую команду, за которой следуют 3 шестнадцатеричных байта <code>ff</code>; если экран получает неполную или ошибочную команду, он возвращает данные. Например: ① <code>1a ff ff ff</code>, ② <code>1c ff ff ff</code> и т. д. Возврат данных можно включать и отключать командой <code>ckcmd</code>. (В обычной ситуации рекомендуется сначала найти и устранить причину ошибки экрана HMI, а затем уже командой отключать возврат данных.)</p>
+<h3 id="11">1.1. Пример отображения с помощью текстового элемента управления</h3>
+<p>Как микроконтроллер управляет экраном HMI (текстовый элемент управления)</p>
+<ol>
+<li>В проекте программы для ПК создайте текстовый элемент управления, предположим, <code>t0</code>, и загрузите программу в экран HMI.</li>
+<li>Соедините последовательный порт экрана HMI с последовательным портом микроконтроллера; скорости передачи данных обоих портов должны совпадать. RX микроконтроллера соедините с TX экрана HMI, TX микроконтроллера — с RX экрана HMI.</li>
+<li>Отправка команды: последовательный порт микроконтроллера в строковом режиме отправляет:</li>
+</ol>
+<pre><code class="language-text">t0.txt="шесть шесть шесть"
+</code></pre>
+<ol start="4">
+<li>Отправка завершающего символа: микроконтроллер в режиме HEX отправляет:</li>
+</ol>
+<pre><code class="language-text">0xff 0xff 0xff
+</code></pre>
+<ol start="5">
+<li>В этот момент текст в элементе управления t0 на экране становится «шесть шесть шесть».</li>
+</ol>
+<h3 id="12">1.2. Пример отображения с помощью числового элемента управления</h3>
+<p>Как микроконтроллер управляет экраном HMI (числовой элемент управления)</p>
+<ol>
+<li>В проекте программы для ПК создайте числовой элемент управления, предположим, <code>n0</code>, и загрузите программу в экран HMI.</li>
+<li>Соедините последовательный порт экрана HMI с последовательным портом микроконтроллера; скорости передачи данных обоих портов должны совпадать. RX микроконтроллера соедините с TX экрана HMI, TX микроконтроллера — с RX экрана HMI.</li>
+<li>Отправка команды: последовательный порт микроконтроллера в строковом режиме отправляет:</li>
+</ol>
+<pre><code class="language-text">n0.val=666
+</code></pre>
+<ol start="4">
+<li>Отправка завершающего символа: микроконтроллер в режиме HEX отправляет:</li>
+</ol>
+<pre><code class="language-text">0xff 0xff 0xff
+</code></pre>
+<ol start="5">
+<li>В этот момент текст в элементе управления n0 на экране становится «666».</li>
+</ol>
+<h3 id="13-hmi">1.3. Отправка переменной микроконтроллером на экран HMI</h3>
+<p>Обычно микроконтроллер редко отправляет экрану HMI константу для присваивания; в большинстве случаев микроконтроллер присваивает экрану значение переменной. Следующий код приведён на примере языка C:</p>
+<pre><code class="language-c">printf("n0.val=666");  // отправить команду
+printf("\xff\xff\xff");  // отправить завершающий символ
+printf("n0.val=666\xff\xff\xff");
+printf("n0.val=%d\xff\xff\xff",MyData);  // отправить команду и завершающий символ за один раз
+printf("t0.txt="%d"\xff\xff\xff",MyTxt);  // отправить команду и завершающий символ за один раз
+</code></pre>
+<p>Примечание: здесь для отправки шестнадцатеричного кода используется <code>\xff</code>; если вам непонятно, как использовать <code>\</code>, поищите самостоятельно в Baidu по запросу «экранирующие последовательности в языке C».</p>
+<h2 id="ii">II. Активный режим разбора данных последовательного порта</h2>
+<p>По умолчанию полный формат данных, которые экран HMI принимает от устройства, представляет собой строковую команду, за которой следуют 3 шестнадцатеричных байта <code>ff</code>. Если установить для экрана <code>recmod=1</code>, экран HMI перейдёт в активный режим разбора, то есть в режим пользовательского протокола связи.</p>
+<p>Подробнее об использовании — нажмите здесь.</p>
+<p>Примечание:</p>
+<ol>
+<li>В активном режиме разбора разбирать данные может только элемент управления «Таймер»; минимальное время разбора данных таймером — 50 мс.</li>
+<li>В активном режиме разбора ни одна команда последовательного порта не выполняется: все они помещаются в буфер последовательного порта и ожидают, пока вы прочитаете их самостоятельно.</li>
+<li>В обычных случаях рекомендуется использовать протокол связи экрана HMI по умолчанию; активный режим разбора следует применять, только если устройство действительно не соблюдает формат протокола связи экрана HMI.</li>
+</ol>
+<h2 id="iii-hmi">III. Отправка данных экраном HMI через последовательный порт</h2>
+<p>Для отправки данных экраном HMI через последовательный порт используются команды <code>get</code>, <code>prints</code> и <code>printh</code>.</p>
+<p>Примечание:</p>
+<ol>
+<li>Если в одном событии команды отправки записаны на разных строках, фактически они отправляются в одной строке.</li>
+<li>Для отправки переменных можно использовать только команды <code>prints</code> и <code>get</code>; для отправки шестнадцатеричных данных — только команду <code>printh</code>.</li>
+<li>С помощью команды <code>printh</code> в сочетании с командой <code>prints</code> экран HMI может реализовать любой протокол связи.</li>
+</ol></div>
+</section>
+
+</body>
+</html>
